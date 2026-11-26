@@ -1,0 +1,53 @@
+{
+  "a3_seeds": [
+    {
+      "M": 4,
+      "b": 2,
+      "k": 3
+    },
+    {
+      "M": 10,
+      "b": 4,
+      "k": 5
+    },
+    {
+      "M": 16,
+      "b": 6,
+      "k": 6
+    },
+    {
+      "M": 28,
+      "b": 10,
+      "k": 7
+    }
+  ],
+  "a5_seeds": [
+    {
+      "M": 176,
+      "b": 36,
+      "k": 22
+    },
+    {
+      "M": 276,
+      "b": 56,
+      "k": 23
+    }
+  ],
+  "a7_seeds": [
+    {
+      "M": 736,
+      "b": 106,
+      "k": 46
+    },
+    {
+      "M": 1128,
+      "b": 162,
+      "k": 47
+    }
+  ],
+  "certificate_id": "C01",
+  "low_k_3_to_21_negative_at_a5": true,
+  "odd_a_count": 15,
+  "status": "VERIFIED",
+  "title": "Complete classification of positive-slope relative-bound integer seeds for odd a in [3..31]"
+}

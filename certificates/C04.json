@@ -1,0 +1,25 @@
+{
+  "certificate_id": "C04",
+  "golay_weight_distribution": {
+    "0": 1,
+    "12": 2576,
+    "16": 759,
+    "24": 1,
+    "8": 759
+  },
+  "hs_176_spectrum": {
+    "eig_high": 35,
+    "eig_low": -5,
+    "mult_high": 22,
+    "mult_low": 154,
+    "regular_row_sum": 35
+  },
+  "leech_276_spectrum": {
+    "eig_high": 55,
+    "eig_low": -5,
+    "mult_high": 23,
+    "mult_low": 253
+  },
+  "status": "VERIFIED",
+  "title": "Exact Golay G_24 Seidel matrix certification for Higman-Sims 176 and Leech 276"
+}

@@ -1,0 +1,79 @@
+{
+  "certificate_id": "C07",
+  "even_t_q0": 155,
+  "status": "VERIFIED",
+  "sweep": {
+    "first_examples": [
+      {
+        "d_minus": 25,
+        "d_plus": 25,
+        "interval_len": 1,
+        "q": 11,
+        "r": 0,
+        "t": 3
+      },
+      {
+        "d_minus": 35,
+        "d_plus": 35,
+        "interval_len": 1,
+        "q": 15,
+        "r": 0,
+        "t": 4
+      },
+      {
+        "d_minus": 45,
+        "d_plus": 46,
+        "interval_len": 2,
+        "q": 19,
+        "r": 0,
+        "t": 5
+      },
+      {
+        "d_minus": 55,
+        "d_plus": 56,
+        "interval_len": 2,
+        "q": 23,
+        "r": 0,
+        "t": 6
+      },
+      {
+        "d_minus": 65,
+        "d_plus": 66,
+        "interval_len": 2,
+        "q": 27,
+        "r": 0,
+        "t": 7
+      },
+      {
+        "d_minus": 75,
+        "d_plus": 77,
+        "interval_len": 3,
+        "q": 31,
+        "r": 0,
+        "t": 8
+      },
+      {
+        "d_minus": 85,
+        "d_plus": 87,
+        "interval_len": 3,
+        "q": 35,
+        "r": 0,
+        "t": 9
+      },
+      {
+        "d_minus": 95,
+        "d_plus": 98,
+        "interval_len": 4,
+        "q": 39,
+        "r": 0,
+        "t": 10
+      }
+    ],
+    "q0_all_odd": 155,
+    "q0_mod4_1": 157,
+    "q0_mod4_3": 11,
+    "sweep_max_q": 299,
+    "valid_odd_q_count": 121
+  },
+  "title": "Exact odd-q threshold sweep for Petersen k=5 (M=10, a=3, b=4): all odd q >= 155 (q=3 mod 4: >= 11)"
+}

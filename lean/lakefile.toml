@@ -1,0 +1,6 @@
+name = "EquiangularFixedAngleSharp"
+version = "0.1.0"
+defaultTargets = ["EquiangularFixedAngleSharp"]
+
+[[lean_lib]]
+name = "EquiangularFixedAngleSharp"

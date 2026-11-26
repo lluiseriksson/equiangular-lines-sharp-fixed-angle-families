@@ -1,0 +1,80 @@
+{
+  "all_t_sweep": {
+    "first_examples": [
+      {
+        "d_minus": 21,
+        "d_plus": 21,
+        "interval_len": 1,
+        "q": 9,
+        "r": 0,
+        "t": 1
+      },
+      {
+        "d_minus": 49,
+        "d_plus": 51,
+        "interval_len": 3,
+        "q": 19,
+        "r": 0,
+        "t": 2
+      },
+      {
+        "d_minus": 77,
+        "d_plus": 81,
+        "interval_len": 5,
+        "q": 29,
+        "r": 0,
+        "t": 3
+      },
+      {
+        "d_minus": 105,
+        "d_plus": 105,
+        "interval_len": 1,
+        "q": 37,
+        "r": 1,
+        "t": 4
+      },
+      {
+        "d_minus": 105,
+        "d_plus": 111,
+        "interval_len": 7,
+        "q": 39,
+        "r": 0,
+        "t": 4
+      },
+      {
+        "d_minus": 133,
+        "d_plus": 141,
+        "interval_len": 9,
+        "q": 49,
+        "r": 0,
+        "t": 5
+      },
+      {
+        "d_minus": 161,
+        "d_plus": 165,
+        "interval_len": 5,
+        "q": 57,
+        "r": 1,
+        "t": 6
+      },
+      {
+        "d_minus": 161,
+        "d_plus": 170,
+        "interval_len": 10,
+        "q": 59,
+        "r": 0,
+        "t": 6
+      }
+    ],
+    "q0_all_odd": 245,
+    "q0_mod4_1": 125,
+    "q0_mod4_3": 247,
+    "sweep_max_q": 449,
+    "valid_odd_q_count": 176
+  },
+  "certificate_id": "C09",
+  "dly_threshold": 319,
+  "even_t_q0": 263,
+  "status": "VERIFIED",
+  "title": "Exact odd-q threshold sweep for E7/T(8) k=7: sharpens DLY q >= 319 down to q >= 245 (even-t: 263)"
+}

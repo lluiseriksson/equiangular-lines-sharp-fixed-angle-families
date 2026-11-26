@@ -1,0 +1,78 @@
+{
+  "certificate_id": "C10",
+  "status": "VERIFIED",
+  "sweep": {
+    "first_examples": [
+      {
+        "d_minus": 330,
+        "d_plus": 331,
+        "interval_len": 2,
+        "q": 71,
+        "r": 0,
+        "t": 2
+      },
+      {
+        "d_minus": 682,
+        "d_plus": 686,
+        "interval_len": 5,
+        "q": 143,
+        "r": 0,
+        "t": 4
+      },
+      {
+        "d_minus": 1034,
+        "d_plus": 1041,
+        "interval_len": 8,
+        "q": 215,
+        "r": 0,
+        "t": 6
+      },
+      {
+        "d_minus": 1386,
+        "d_plus": 1386,
+        "interval_len": 1,
+        "q": 285,
+        "r": 1,
+        "t": 8
+      },
+      {
+        "d_minus": 1386,
+        "d_plus": 1396,
+        "interval_len": 11,
+        "q": 287,
+        "r": 0,
+        "t": 8
+      },
+      {
+        "d_minus": 1738,
+        "d_plus": 1741,
+        "interval_len": 4,
+        "q": 357,
+        "r": 1,
+        "t": 10
+      },
+      {
+        "d_minus": 1738,
+        "d_plus": 1751,
+        "interval_len": 14,
+        "q": 359,
+        "r": 0,
+        "t": 10
+      },
+      {
+        "d_minus": 2090,
+        "d_plus": 2096,
+        "interval_len": 7,
+        "q": 429,
+        "r": 1,
+        "t": 12
+      }
+    ],
+    "q0_all_odd": 8643,
+    "q0_mod4_1": 8645,
+    "q0_mod4_3": 8359,
+    "sweep_max_q": 8759,
+    "valid_odd_q_count": 2211
+  },
+  "title": "Exact odd-q threshold sweep for Higman-Sims k=22 (M=176, a=5, b=36, L_22=69/14): all odd q >= 8643"
+}

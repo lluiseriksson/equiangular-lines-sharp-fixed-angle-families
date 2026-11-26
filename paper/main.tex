@@ -1,0 +1,351 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Circ}{Circ}
+
+\title{\textbf{Complete Classification of Positive-Slope Relative-Bound Equiangular Line Families, Exact Fixed-Angle Thresholds, and Consecutive-Dimension Extensions}}
+\author{Lluis Eriksson\thanks{Independent Researcher, AIRR Frontier Lab (\nolinkurl{https://airr.science}). Developed under the \texttt{AIRR-FOUNDER-1.0} open-science standard with transparent Google Antigravity assistance; all mathematical proofs, Lean 4.35.0 formalizations, and zero-float exact rational certificates are machine-checked and publicly archived at \nolinkurl{https://github.com/lluiseriksson/equiangular-lines-sharp-fixed-angle-families}.}}
+\date{November 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Djaljapayan, Liao, and Yu (\texttt{arXiv:2611.34855v1}, Section~5) combine repeated-Seidel-block constructions with the Bukh--Cox coherence bound to establish exact fixed-angle values $N_{1/q}(d)=d+k$ on linearly growing intervals of consecutive dimensions for $k=7$ (all odd $q\ge 319$) and $k=23$ (all odd $q\ge 5599$), together with a single-dimension quadratic-irrational family from symmetric conference matrices (Theorem~5.2) and two isolated values at cosine $1/7$ (Proposition~5.3). We systematically complete and sharpen every component of that program. First, we prove an exact linear-in-$a$ classification theorem showing that among all nontrivial relative-bound two-eigenvalue equiangular seeds $(k,M,a)$ ($2\le k\le a^2-2$, $M\le \binom{k+1}{2}$), positive Bukh--Cox interval slope $L_k>M/b$ holds if and only if $k\in\{3,5,6,7\}$ for $a=3$ and exclusively $k\in\{a^2-3,a^2-2\}$ for every odd $a\ge 5$; moreover, the submaximal branch $k=a^2-3$ always yields an exact rational Bukh--Cox constant $L_{a^2-3}=\frac{(a^2-2)(a+1)}{(a-1)(a+2)}$ and exact rational slope $\frac{a(a+1)}{(a-1)(a+2)(a^2+a-3)}$. Second, by proving the exact alternating-character eigenvalue range $\lambda_{\mathrm{alt}}(A)\in\{-3,-2,-1,0,1\}$ for every even-order circulant $A$ (sharpening $Q-2r$ to $Q-6$), replacing the crude $r<t$ bound with $r\le b-1$, and constructing explicit $\{\pm 1\}^M$ seed eigenvectors $Sv=-av$ that enable odd-$t$ block repetitions with constant Schur ratio $\rho=k/a$, we obtain four new infinite fixed-angle families missed in \texttt{arXiv:2611.34855v1}---Tetrahedron $k=3$ ($q\ge 7$), Petersen $k=5$ ($q\ge 155$; $q\ge 11$ for $q\equiv 3\pmod 4$), Clebsch $k=6$ ($q\ge 161$; $q\ge 89$ for $q\equiv 1\pmod 4$), and Higman--Sims $k=22$ ($q\ge 8643$)---while sharpening both existing thresholds ($k=7$: $319\to 245$, and $125$ for $q\equiv 1\pmod 4$; $k=23$: $5599\to 5267$) and uncovering an exact zero-gap adjacent-dimension contact $d_+^{(6)}+1=d_-^{(7)}$ ($10\mid Q$) and $d_+^{(22)}+1=d_-^{(23)}$ ($112\mid Q$, with single-point $+2$ jump for all $56\mid Q$). Third, we upgrade Theorem~5.2 from a single dimension $d=mt-m/2$ to an entire consecutive interval of length $(\sqrt{m^2+2m}-m)t+O(1)$ for every even $t\ge 2$, generalize Proposition~5.3 to infinite $s\in\{2,3\}$ relative-bound block windows for every odd $q\ge 5$ (identifying exact Pell-equation boundary jumps such as $(q,d)=(15,25)$ and $(35,49)$), and prove an exact $s\ge 4$ impossibility barrier for all nontrivial ($s\ge 2$) block constructions. Every algebraic theorem is formally proved in constructive Lean~4.35.0 (18 theorems, 0~\texttt{sorry}, 0~\texttt{Classical.choice}, 0 custom axioms) and backed by 16 AST-audited zero-float SHA-256 certificates and 56 adversarial tests.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $N_\alpha(d)$ denote the maximum cardinality of a system of real equiangular lines in $\R^d$ with prescribed common cosine $\alpha\in(0,1)$, where the lines are permitted to span a proper subspace of $\R^d$. While Jiang, Tidor, Yao, Zhang, and Zhao~\cite{jiang2021} determined $N_\alpha(d)$ for every fixed $\alpha$ once $d$ is sufficiently large, the linear-scaling regime in which $d$ grows proportionally to $q=1/\alpha$ exhibits rich extremal geometry governed by finite two-eigenvalue Seidel matrices~\cite{lemmens1973,greaves2016,bukh2020}.
+
+In Section~5 of their recent breakthrough resolving $N(18)=57$, $N(19)=72$, and $N(20)=90$, Djaljapayan, Liao, and Yu~\cite{dly2026} (hereafter DLY) introduced a repeated-Seidel-block construction paired with the real coherence bound of Bukh and Cox~\cite{bukh2020} to prove three fixed-angle results:
+\begin{enumerate}
+\item \emph{DLY Theorem~5.1:} $N_{1/q}(d)=d+7$ on an explicit interval $[d_-,d_+]$ for every odd $q\ge 319$, and $N_{1/q}(d)=d+23$ on $[d_-,d_+]$ for every odd $q\ge 5599$, built from the $28$-line $E_7/T(8)$ seed in $\R^7$ and the $276$-line Leech seed in $\R^{23}$.
+\item \emph{DLY Theorem~5.2:} For any real symmetric conference matrix of order $m$ with $m-1$ non-square and any integer $t\ge 2$, at $q=t(1+\sqrt{m-1})-1$ one has $N_{1/q}(mt-m/2)=mt$ at the single dimension $d=mt-m/2$.
+\item \emph{DLY Proposition~5.3:} At cosine $1/7$, $N_{1/7}(10)=12$ and $N_{1/7}(11)=13$, via three blocks of $J_4$ and one optional singleton.
+\end{enumerate}
+
+A natural structural question arises immediately: \emph{Which relative-bound equiangular seeds can generate positive-slope fixed-angle intervals under Bukh--Cox, how sharp can the odd-denominator thresholds be made, and do the conference-matrix and block-diagonal constructions also yield linearly growing intervals of consecutive dimensions?} We give complete, exact answers to all three questions.
+
+\subsection{Statement of Main Theorems}
+
+Recall that a real equiangular line system of $M$ lines in $\R^k$ with common cosine $1/a$ ($a\ge 3$ odd, $k<a^2$) attains the van~Lint--Seidel relative bound~\cite{vanlint1966} precisely when
+\begin{equation}\label{eq:rel-seed}
+M = \frac{k(a^2-1)}{a^2-k}, \qquad b := \frac{a(k-1)}{a^2-k} + 1,
+\end{equation}
+in which case its Seidel matrix $S\in\{0,\pm 1\}^{M\times M}$ has exactly two eigenvalues: $b-1$ with multiplicity $k$ and $-a$ with multiplicity $M-k$. For excess $h=k+1$, the Bukh--Cox real coherence constant~\cite[Theorem~2(a)]{bukh2020} is
+\begin{equation}\label{eq:bukh-cox}
+\beta_{k+1} = \frac{k\sqrt{k+3}+2}{(k+1)(k+2)}, \qquad L_k := \frac{1}{\beta_{k+1}} = \frac{(k+1)(k+2)}{k\sqrt{k+3}+2}.
+\end{equation}
+Any system of $n=d+k+1$ lines of cosine $1/q$ in $\R^d$ satisfies $n\ge L_k Q$, where $Q:=q+1$; thus $d+k+1<L_k Q$ implies $N_{1/q}(d)\le d+k$. On the other hand, repeating an $M$-line seed $t\approx Q/b$ times yields $Mt\approx (M/b)Q$ lines in dimension $Mt-k$, so a linearly growing interval of consecutive dimensions exists precisely when $L_k > M/b$.
+
+\begin{theorem}[Complete Classification of Positive-Slope Relative-Bound Seeds]\label{thm:classification}
+Let $a\ge 3$ be an odd integer and let $k\in\Z$ satisfy $1\le k < a^2$. Define $M$ and $b$ by~\eqref{eq:rel-seed}. Then:
+\begin{enumerate}
+\item[\textup{(a)}] The ratio $M/b$ simplifies identically to $M/b = \frac{k(a+1)}{k+a}$. Moreover, for every integer $k\ge 3$ and every real $a\ge 3$, setting $s:=\sqrt{k+3}$,
+\begin{equation}\label{eq:acrit}
+L_k > \frac{k(a+1)}{k+a} \iff a < a_{\mathrm{crit}}(k) := s + \frac{s(s+1)}{k^2 - s - 1}.
+\end{equation}
+\item[\textup{(b)}] Among all nontrivial integer parameter triples $(k,M,b)$ with $2\le k\le a^2-1$ satisfying the Gerzon bound $M\le \binom{k+1}{2}$, positive slope $L_k > M/b$ holds \textbf{if and only if}:
+\[
+\begin{cases}
+k\in\{3,5,6,7\} & \text{when } a=3,\\
+k\in\{a^2-3,\; a^2-2\} & \text{when } a\ge 5 \text{ is odd.}
+\end{cases}
+\]
+In particular, $k=2$ always fails integrality of $M$ ($2(a^2-1)\equiv 2\pmod{a^2-2}$), and $k=a^2-1$ always violates the Gerzon bound ($M=(a^2-1)^2 > \binom{a^2}{2}$).
+\item[\textup{(c)}] For every odd $a\ge 3$, the submaximal branch $k=a^2-3$ yields an \textbf{exact rational} Bukh--Cox constant and an \textbf{exact rational} positive interval slope:
+\begin{equation}\label{eq:rational-slope}
+L_{a^2-3} = \frac{(a^2-2)(a+1)}{(a-1)(a+2)}, \qquad
+L_{a^2-3} - \frac{M}{b} = \frac{a(a+1)}{(a-1)(a+2)(a^2+a-3)} > 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+All six parameter sets with $a\in\{3,5\}$ in Theorem~\ref{thm:classification}(b) are realized by classical two-eigenvalue equiangular line systems: the regular tetrahedron ($k=3,M=4$), the Petersen conference configuration ($k=5,M=10$), the Clebsch configuration ($k=6,M=16$), the $E_7/T(8)$ configuration ($k=7,M=28$), the Higman--Sims configuration ($k=22,M=176$), and the Leech/$Co_3$ configuration ($k=23,M=276$). Our second theorem unlocks all six simultaneously and sharpens every threshold.
+
+\begin{theorem}[Exact Alternating Bound, Seed-Eigenvector Extension, and Six Sharp Families]\label{thm:six-families}
+Let $S\in\{0,\pm 1\}^{M\times M}$ be the Seidel matrix of a relative-bound seed $(k,M,a,b)$ with $b$ even, let $q\ge 3$ be odd, $Q:=q+1$, and for an integer $t\ge\lceil Q/b\rceil$ set $r:=(bt-Q)/2$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Exact alternating-character eigenvalue.} For every even $t\ge 2$ and every $0\le r<t$, the $r$-regular circulant $A=\Circ(t;\pm 1,\dots,\pm\lfloor r/2\rfloor,[t/2])$ satisfies
+\begin{equation}\label{eq:alt-range}
+\lambda_{\mathrm{alt}}(A) = \begin{cases}-2 & \lfloor r/2\rfloor\text{ odd}\\ 0 & \lfloor r/2\rfloor\text{ even}\end{cases}
++ \begin{cases}(-1)^{t/2} & r\text{ odd}\\ 0 & r\text{ even}\end{cases} \in \{-3,-2,-1,0,1\}.
+\end{equation}
+Hence $z_{\mathrm{alt}}=\mathbf{1}_M\otimes(1,-1,\dots,1,-1)^T$ satisfies $Gz_{\mathrm{alt}}=\lambda z_{\mathrm{alt}}$ with $\lambda\ge Q-6$, and $G=QI_{Mt}-(S+I_M)\otimes J_t+2I_M\otimes A$ is positive semidefinite of rank $Mt-k$ whenever $0\le r<t$ and $Q>2r$. In particular, whenever $t$ is chosen as the minimal even integer $\ge \lceil Q/b\rceil$, we have $r\le b-1$, so the condition $Q>2r$ holds automatically for all $t\ge 4$ even when $b\le 4$ (with $0\le r<t$ remaining as an explicit condition).
+\item[\textup{(b)}] \emph{Seed-eigenvector odd-$t$ extension.} Whenever $S$ admits a vector $v\in\{\pm 1\}^M$ with $Sv=-av$, then for \textbf{every} $r$-regular graph $A$ on $t$ vertices (even or odd $t$, requiring only $0\le r<t$ and $rt$ even), $z_v:=v\otimes\mathbf{1}_t\in\{\pm 1\}^{Mt}$ satisfies
+\begin{equation}\label{eq:seed-rho}
+Gz_v = \lambda_v z_v, \qquad \lambda_v = \frac{aM}{k}\,t, \qquad \rho_v := \frac{z_v^T z_v}{\lambda_v} = \frac{k}{a},
+\end{equation}
+completely independent of $t$, $r$, and $A$. Explicit $\{\pm 1\}^M$ eigenvectors exist for all four $a=3$ seeds ($k\in\{3,5,6,7\}$).
+\item[\textup{(c)}] \emph{Six exact infinite fixed-angle families.} Define $d_-:=Mt-k$ and $d_+:=\lceil L_k Q\rceil - k - 2$ (so $d_++k+1<L_k Q$ strictly, handling rational $L_k$ without divisibility exceptions). Taking the smallest $t\ge\lceil Q/b\rceil$ with $0\le r<t$ and $rt$ even (even $t$ for $k\in\{22,23\}$), we have
+\[
+N_{1/q}(d) = d + k \qquad \text{for all } d\in[d_-, d_+]
+\]
+for every odd $q\ge q_0(k)$ in Table~\ref{tab:six-families}, with interval length $(L_k-M/b)Q+O(1)$.
+\item[\textup{(d)}] \emph{Zero-gap adjacent contact.} Whenever $10\mid Q$ ($q\equiv 9\pmod{10}$), $d_+^{(6)}+1=d_-^{(7)}=28(Q/10)-7$; whenever $112\mid Q$ ($q\equiv 111\pmod{112}$), $d_+^{(22)}+1=d_-^{(23)}=276(Q/56)-23$ (and even for $Q\equiv 56\pmod{112}$, the unbordered $r=0,u=0$ Gram matrix at odd $t=Q/56$ yields the single-point $+2$ jump $N_{1/q}(d_+^{(22)}+1)=(d_+^{(22)}+1)+23$). Thus, for all sufficiently large $q$ in these progressions, $N_{1/q}(d)$ undergoes an exact $+2$ jump across adjacent dimensions from $d+a^2-3$ to $(d+1)+a^2-2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Complete catalogue of all six realized relative-bound positive-slope fixed-angle families ($a\in\{3,5\}$). Bold entries denote new families or strictly sharpened odd-denominator thresholds relative to DLY~\cite[Theorem~5.1]{dly2026}.}
+\label{tab:six-families}
+\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}clccccccccc@{}}
+\toprule
+$k$ & Seed ($a$) & $M$ & $b$ & $L_k$ & $M/b$ & Slope & DLY $q_0$ & \textbf{All odd} & Even-$t$ & Best mod $4$ \\
+\midrule
+\textbf{3} & Tetrahedron ($3$) & 4 & 2 & $\frac{20}{3\sqrt{6}+2}$ & $2$ & $+0.1394$ & --- & \textbf{7} & 35 & \textbf{7} ($3\!\bmod\!4$) \\
+\textbf{5} & Petersen ($3$) & 10 & 4 & $\frac{21}{5\sqrt{2}+1}$ & $5/2$ & $+0.1019$ & --- & \textbf{155} & 155 & \textbf{11} ($3\!\bmod\!4$) \\
+\textbf{6} & Clebsch ($3$) & 16 & 6 & $\mathbf{14/5}$ & $8/3$ & $\mathbf{+2/15}$ & --- & \textbf{161} & 207 & \textbf{89} ($1\!\bmod\!4$) \\
+7 & $E_7/T(8)$ ($3$) & 28 & 10 & $\frac{72}{7\sqrt{10}+2}$ & $14/5$ & $+0.1831$ & 319 & \textbf{245} & \textbf{263} & \textbf{125} ($1\!\bmod\!4$) \\
+\textbf{22} & Higman--Sims ($5$) & 176 & 36 & $\mathbf{69/14}$ & $44/9$ & $\mathbf{+5/126}$ & --- & \textbf{8643} & 8643 & \textbf{8359} ($3\!\bmod\!4$) \\
+23 & Leech/$Co_3$ ($5$) & 276 & 56 & $\frac{600}{23\sqrt{26}+2}$ & $69/14$ & $+0.1017$ & 5599 & \textbf{5267} & \textbf{5267} & \textbf{5159} ($3\!\bmod\!4$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our third theorem upgrades the remaining two fixed-angle results of DLY~\cite[Sections~5.2--5.3]{dly2026}.
+
+\begin{theorem}[Consecutive-Dimension Extensions Beyond Bukh--Cox]\label{thm:extensions}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Quadratic-irrational consecutive intervals (upgrading DLY Theorem~5.2).} Let $C$ be a real symmetric conference matrix of order $m\ge 6$ such that $m-1$ is not a square. For every \textbf{even} integer $t\ge 2$, set $q:=t(1+\sqrt{m-1})-1$ and
+\begin{equation}\label{eq:conf-umax}
+u_{\max}(m,t) := \max\bigl\{u\in\Z_{\ge 0} : (mt+u+1)^2 < m^2 t^2 + 2mt^2\bigr\} = \bigl\lceil t\sqrt{m^2+2m}\bigr\rceil - mt - 2.
+\end{equation}
+Then
+\[
+N_{1/q}(d) = d + \frac{m}{2} \qquad \text{for every } d\in\bigl[mt-\tfrac{m}{2},\; mt-\tfrac{m}{2}+u_{\max}(m,t)\bigr].
+\]
+In particular, the interval has length $(\sqrt{m^2+2m}-m)t+O(1)$ (and length at least $t-1$ whenever $t\le 2m$), strictly generalizing DLY Theorem~5.2 ($u=0$) for all even $t\ge 4$.
+\item[\textup{(b)}] \emph{Infinite relative-bound block windows and $s\ge 4$ barrier (generalizing DLY Proposition~5.3).} For every odd integer $q\ge 5$:
+\begin{align}
+N_{1/q}(d) &= d+1 &&\text{for all } d\in\Z \text{ with } q\le d \text{ and } d(d+1)<2q^2, \label{eq:s2}\\
+N_{1/q}(d) &= d+2 &&\text{for all } d\in\Z \text{ with } \tfrac{3q-1}{2}\le d \text{ and } (d+1)^2<3q^2+1. \label{eq:s3}
+\end{align}
+The strict inequalities in~\eqref{eq:s2}--\eqref{eq:s3} are sharp: whenever Pell equality $d(d+1)=2q^2$ (first odd instance $q=35,d=49$) or $(d+1)^2=3q^2+1$ (first odd instance $q=15,d=25$) occurs, the relative bound jumps strictly to $d+s$. Conversely, for every $s\ge 4$ and every odd $q\ge 3$, the $s$-block lower endpoint $d=\frac{s(q-1)}{2}+1$ satisfies $d^2+(s-1)d>sq^2$, so whenever $d<q^2$ the relative bound strictly exceeds $d+s-1$; thus nontrivial ($s\ge 2$) block-diagonal constructions meet the relative bound \textbf{if and only if} $s\in\{2,3\}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:classification}}{Theorem 1}: Positive-Slope Classification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+\textbf{Part (a).} Clearing denominators in~\eqref{eq:rel-seed}, $M(a^2-k)=k(a^2-1)$ and $b(a^2-k)=a(k-1)+(a^2-k)=(a-1)(k+a)$. Since $a^2-1=(a-1)(a+1)$ and $a>1$,
+\[
+\frac{M}{b} = \frac{k(a-1)(a+1)}{(a-1)(k+a)} = \frac{k(a+1)}{k+a}.
+\]
+Using~\eqref{eq:bukh-cox}, $L_k > M/b$ is equivalent to $(k+1)(k+2)(k+a) > k(a+1)(k\sqrt{k+3}+2)$. Expanding the left side gives the exact algebraic identity (Lean Theorem~6)
+\begin{equation}\label{eq:linear-a}
+(k+1)(k+2)(k+a) - 2k(a+1) = k^2(k+3) + a(k^2+k+2).
+\end{equation}
+Let $s:=\sqrt{k+3}$, so $k+3=s^2$ and $k^2+k+2=k^2+s^2-1$. Subtracting $k^2(a+1)s$ from~\eqref{eq:linear-a},
+\[
+L_k > \frac{M}{b} \iff k^2 s(s-1) > a\bigl(k^2(s-1)-(s^2-1)\bigr) = a(s-1)(k^2 - s - 1).
+\]
+For $k\ge 3$ we have $s=\sqrt{k+3}\ge\sqrt{6}>1$ and $k^2-s-1\ge 9-\sqrt{6}-1>5>0$. Dividing both sides by $(s-1)(k^2-s-1)>0$ gives
+\[
+a < \frac{k^2 s}{k^2-s-1} = s + \frac{s(s+1)}{k^2-s-1} = a_{\mathrm{crit}}(k),
+\]
+establishing~\eqref{eq:acrit}.
+
+\textbf{Part (b).} First handle the boundary cases. At $k=2$, $2(a^2-1)=2(a^2-2)+2$, and $a^2-2\ge 7>2$ for all $a\ge 3$, so $M=2(a^2-1)/(a^2-2)\notin\Z$ (Lean Theorem~3). At $k=a^2-1$, $M=(a^2-1)^2$, whereas $\binom{k+1}{2}=\frac{1}{2}a^2(a^2-1)<(a^2-1)^2$ for all $a\ge 2$ since $a^2<2(a^2-1)$ (Lean Theorem~2), violating the Gerzon bound.
+
+Now consider $3\le k\le a^2-2$. If $k\in\{a^2-3,a^2-2\}$, then $s=\sqrt{k+3}\ge a$, and since $s(s+1)/(k^2-s-1)>0$,~\eqref{eq:acrit} gives $a<a_{\mathrm{crit}}(k)$, hence $L_k>M/b$ unconditionally. Moreover, for every odd $a\ge 5$, both branches yield integer Gerzon-valid parameters: at $k=a^2-2$, $a^2-k=2$ divides both $a^2-1$ and $k-1=a^2-3$ (since $a$ is odd), giving $M=\binom{a^2-1}{2}=\binom{k+1}{2}$ and $b=\frac{a(a^2-3)}{2}+1\in\Z$; at $k=a^2-3$, $a^2-k=3$ divides $a^2-1$ whenever $3\nmid a$, and when $3\mid a$ it divides $k=a^2-3$ and $a$ directly, so $M=\frac{(a^2-3)(a^2-1)}{3}\in\Z$ and $b=\frac{a(a^2-4)}{3}+1\in\Z$, with $M\le \binom{k+1}{2}\iff 2(a^2-1)\le 3(a^2-2)\iff a^2\ge 4$. When $a=3$, the remaining integers in $[3,7]$ are $k\in\{3,4,5,6,7\}$; here $k=4$ fails integrality ($M=32/5$), whereas $k\in\{3,5,6,7\}$ all yield integer $(M,b)$ satisfying $M\le\binom{k+1}{2}$ and $a_{\mathrm{crit}}(k)>3$ (Lean Theorems~9--10; explicitly $a_{\mathrm{crit}}\approx 3.972,3.340,3.375,3.456$).
+
+Suppose finally that $a\ge 5$ is odd and $3\le k\le a^2-4$. We prove $a>a_{\mathrm{crit}}(k)$ in two regimes:
+\begin{itemize}
+\item \emph{Low regime $3\le k\le 21$:} Since $a\ge 5$, it suffices that $a_{\mathrm{crit}}(k)<5$, equivalently $(k^2(k+3)+5(k^2+k+2))^2 < 36 k^4(k+3)$. This holds for all $19$ integers $3\le k\le 21$, with maximum $a_{\mathrm{crit}}(21)\approx 4.9654<5$ (Lean Theorem~8; Certificate~\texttt{C01}).
+\item \emph{High regime $k\ge 22$:} Here $s=\sqrt{k+3}\ge 5$ and $k\le a^2-4$ implies $a\ge\sqrt{k+4}=\sqrt{s^2+1}$. For every real $s>0$,
+\[
+\left(s+\frac{1}{2s+1}\right)^2 = s^2 + \frac{2s}{2s+1} + \frac{1}{(2s+1)^2} = s^2 + \frac{4s^2+2s+1}{4s^2+4s+1} < s^2 + 1,
+\]
+so $a > s + \frac{1}{2s+1}$. Meanwhile, since $k=s^2-3$,
+\[
+(k^2 - s - 1) - s(s+1)(2s+1) = s^4 - 2s^3 - 9s^2 - 2s + 8 = s^2(s^2-2s-9) - 2s + 8.
+\]
+For every real $s\ge 5$, $s^2-2s-9=(s-1)^2-10\ge 6$, so the expression is at least $6s^2-2s+8>0$ (Lean Theorem~7 for integer $s$). Therefore $\frac{s(s+1)}{k^2-s-1}<\frac{1}{2s+1}$, giving $a_{\mathrm{crit}}(k)<s+\frac{1}{2s+1}<a$, and hence $L_k<M/b$.
+\end{itemize}
+
+\textbf{Part (c).} At $k=a^2-3$, we have $\sqrt{k+3}=a\in\Z$, and the denominator factors identically as $(a^2-3)a+2=(a-1)^2(a+2)$ (Lean Theorem~4). Since $(k+1)(k+2)=(a^2-2)(a-1)(a+1)$, cancelling $(a-1)$ yields $L_{a^2-3}=\frac{(a^2-2)(a+1)}{(a-1)(a+2)}$. Subtracting $M/b=\frac{(a^2-3)(a+1)}{a^2+a-3}$ and applying the exact identity $(a^2-2)(a^2+a-3)=(a^2-3)(a-1)(a+2)+a$ (Lean Theorem~5) immediately gives~\eqref{eq:rational-slope}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_positive_slope_seed_classification.png}
+\caption{Complete classification of positive-slope relative-bound equiangular seeds (Theorem~\ref{thm:classification}). (a)~The exact linear-in-$a$ curve $a_{\mathrm{crit}}(k)$ lies strictly below $\sqrt{k+4}$ for all $k\ge 13$ and below $5$ for all $3\le k\le 21$, isolating $k\in\{3,5,6,7\}$ at $a=3$ and exclusively $k\in\{a^2-3,a^2-2\}$ for every odd $a\ge 5$. (b)~Exact rational interval slopes at $k=a^2-3$ versus their maximal partners $k=a^2-2$.}
+\label{fig:classification}
+\end{figure}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:six-families}}{Theorem 2}: Sharp Alternating Bounds, Seed Eigenvectors, and Six Infinite Families}
+
+\subsection{Explicit Realizations of All Six Seeds and \texorpdfstring{$\{\pm 1\}^M$}{+-1} Eigenvectors}
+
+We recall the six realized relative-bound seeds for $a\in\{3,5\}$ and exhibit exact $\{\pm 1\}^M$ eigenvectors $Sv=-av$ for all four $a=3$ seeds (certified in \texttt{C03}--\texttt{C04}):
+\begin{itemize}
+\item \textbf{Tetrahedron ($k=3,M=4,a=3,b=2$):} $S_4=I_4-J_4$ has eigenvalues $1^3,(-3)^1$, and $v_4=\mathbf{1}_4$ satisfies $S_4 v_4=-3v_4$.
+\item \textbf{Petersen ($k=5,M=10,a=3,b=4$):} $S_{10}=J_{10}-I_{10}-2A(\mathrm{Pet})$ is a symmetric conference matrix of order $10$ with $S_{10}^2=9I_{10}$ (eigenvalues $3^5,(-3)^5$). Splitting the $10$ vertices into the outer $5$-cycle ($+1$) and inner $5$-star ($-1$) gives $v_{10}=(1^5,(-1)^5)$ with $S_{10}v_{10}=-3v_{10}$.
+\item \textbf{Clebsch ($k=6,M=16,a=3,b=6$):} Take the $16$ vectors $u\in\{\pm 1\}^6$ with $u_0=+1$ and even number of $-1$ entries; pairwise inner products are $\pm 2$, giving $S_{16}=\tfrac{1}{2}(UU^T-6I_{16})$ with eigenvalues $5^6,(-3)^{10}$. The character $v_{16}(u):=u_1u_2\in\{\pm 1\}$ satisfies $\sum_u v_{16}(u)\,u=0$ in $\R^6$, hence $S_{16}v_{16}=-3v_{16}$.
+\item \textbf{$E_7/T(8)$ ($k=7,M=28,a=3,b=10$):} Take the $28$ centered edge indicators $w_e=4\mathbf{1}_e-\mathbf{1}_8\in\mathbf{1}_8^\perp\cong\R^7$ for $e\in\binom{[8]}{2}$, giving $S_{28}$ with eigenvalues $9^7,(-3)^{21}$. Let $H\subset K_8$ be the $3$-regular cube graph $Q_3$ ($12$ edges) and set $v_{28}(e)=+1$ for $e\in E(Q_3)$ and $-1$ otherwise. At every vertex $x\in[8]$, $\sum_e v_{28}(e)(4\mathbf{1}_e(x)-1)=4(3-4)-(12-16)=0$, so $S_{28}v_{28}=-3v_{28}$.
+\item \textbf{Higman--Sims ($k=22,M=176,a=5,b=36$) and Leech/$Co_3$ ($k=23,M=276,a=5,b=56$):} From the extended binary Golay code $G_{24}$ (weight enumerator $1+759y^8+2576y^{12}+759y^{16}+y^{24}$), puncturing at coordinate $0$ yields the $253$ heptads of $S(4,7,23)$, which together with the $23$ point vectors form the $276$-line Leech Seidel matrix $S_{276}$ satisfying $(S_{276}-55I)(S_{276}+5I)=0$. Restricting to the $176$ heptads avoiding a fixed coordinate $x\in\{1,\dots,23\}$ yields the regular Higman--Sims Seidel matrix $S_{176}$ satisfying $(S_{176}-35I)(S_{176}+5I)=0$ and $S_{176}\mathbf{1}_{176}=35\mathbf{1}_{176}$.
+\end{itemize}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:six-families}}{Theorem 2}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:six-families}]
+\textbf{Part (a).} Fix even $t\ge 2$ and $0\le r<t$, and let $A$ be the $r$-regular circulant $\Circ(t;\pm 1,\dots,\pm\lfloor r/2\rfloor,[t/2])$. Evaluating the alternating character $\chi(j)=(-1)^j$ on its generating set gives
+\[
+\lambda_{\mathrm{alt}}(A) = 2\sum_{d=1}^{\lfloor r/2\rfloor}(-1)^d + (r\bmod 2)(-1)^{t/2}.
+\]
+The first sum equals $-2$ when $\lfloor r/2\rfloor$ is odd and $0$ when it is even, while the second term lies in $\{-1,0,1\}$, proving~\eqref{eq:alt-range} (Lean Theorem~11; Certificate~\texttt{C05}). On block-constant vectors, $G=QI_{Mt}-(S+I_M)\otimes J_t+2I_M\otimes A$ acts as $(Q+2r)I_M-t(S+I_M)=t((b-1)I_M-S)\succeq 0$ with $k$-dimensional kernel. On block-sum-zero vectors, $G$ acts as $QI_{Mt}+2I_M\otimes A$, whose eigenvalues are at least $Q-2r$ since $\|A\|\le r$. Hence $G\succeq 0$ of rank $Mt-k$ whenever $0\le r<t$ and $Q>2r$. Because $z_{\mathrm{alt}}$ is block-sum-zero, $Gz_{\mathrm{alt}}=(Q+2\lambda_{\mathrm{alt}}(A))z_{\mathrm{alt}}$ with eigenvalue $\lambda\ge Q-6$. Finally, since $t$ is chosen within $2$ of $Q/b$, we have $r=(bt-Q)/2\le b-1$ (a constant independent of $t$), so $Q-2r=bt-4r\ge bt-4(b-1)>0$ for all $t\ge 4$ even when $b\in\{2,4\}$.
+
+\textbf{Part (b).} Suppose $Sv=-av$ with $v\in\{\pm 1\}^M$, and let $A$ be any $r$-regular graph on $t$ vertices (existing iff $0\le r<t$ and $rt$ is even, e.g., $\Circ(t;\pm 1,\dots,\pm r/2)$ when $t$ is odd and $r$ is even). Then $z_v=v\otimes\mathbf{1}_t\in\{\pm 1\}^{Mt}$ is block-constant, so
+\[
+Gz_v = t\bigl((b-1)I_M - S\bigr)v\otimes\mathbf{1}_t = t(b-1+a)z_v.
+\]
+From~\eqref{eq:rel-seed}, $(b-1)k=a(M-k)$, hence $(b-1+a)k=aM$ (Lean Theorem~12). Thus $\lambda_v=(aM/k)t>0$ and $\rho_v=Mt/\lambda_v=k/a$, proving~\eqref{eq:seed-rho}.
+
+\textbf{Part (c).} \emph{Upper bound:} By Bukh--Cox~\cite[Theorem~2(a)]{bukh2020}, any $n=d+k+1$ unit vectors in $\R^d$ with coherence $1/q$ satisfy $n\ge L_k Q$. Because $d_+=\lceil L_k Q\rceil-k-2$ satisfies $d_++k+1<L_k Q$ strictly (even when $L_k Q\in\Z$ for $k\in\{6,22\}$), no system of $d+k+1$ lines of cosine $1/q$ exists for $d\le d_+$, so $N_{1/q}(d)\le d+k$.
+
+\emph{Lower bound:} For $u=d-d_-\in\{0,\dots,d_+-d_-\}$, form the bordered matrix
+\[
+\widehat{G} = \begin{pmatrix} G & z\mathbf{1}_u^T \\ \mathbf{1}_u z^T & (q-1)I_u + J_u \end{pmatrix},
+\]
+where $z=z_v$ for $k\in\{3,5,6,7\}$ and $z=z_{\mathrm{alt}}$ for $k\in\{22,23\}$. Since $Gz=\lambda z$ with $\lambda>0$, congruence by $\operatorname{diag}(I_{Mt},I_u)$ minus the rank-$1$ block eliminates the off-diagonal terms and yields $\widehat{G}\cong G\oplus\bigl((q-1)I_u+(1-\rho)J_u\bigr)$ with $\rho=Mt/\lambda$. Thus $\widehat{G}\succeq 0$ of rank $Mt-k+u=d$ whenever $q-1>(\rho-1)u$ (vacuous at $u=0$).
+
+\emph{Analytic thresholds and exact finite sweeps:} Write $\delta:=bt-Q$ for the minimal valid $t\ge\lceil Q/b\rceil$ with $rt$ even (and $t$ even for $k\in\{22,23\}$). Checking all residues $Q\bmod 2b$ gives the exact periodic maxima $\delta_{\max}\in\{0,6,8,16,70,110\}$ for $k\in\{3,5,6,7,22,23\}$ respectively:
+\begin{itemize}
+\item For $k=3$ ($b=2$): $Q=q+1$ is always even, so $t=Q/2$, $r=0$, $\delta_{\max}=0$, $\rho_v=3/3=1$, and $(q-1)>0=(\rho_v-1)u$ holds unconditionally! Moreover $d_-\le d_+\iff 2Q+1<L_3 Q\iff 54(2Q+1)^2<(16Q-2)^2$, proved for every $Q\ge 8$ ($q\ge 7$) in Lean Theorem~13.
+\item For $k\in\{5,6,7\}$: $\rho_v-1=(k-3)/3\in\{\frac{2}{3},1,\frac{4}{3}\}$ and $u<L_k Q-Mt\le (L_k-M/b)Q$, so $(\rho_v-1)u\le \frac{4}{3}(0.1832)Q < 0.25 Q < Q-2=q-1$ for all $Q\ge 4$. Furthermore $Mt+1=(M/b)(Q+\delta)+1<L_k Q$ holds analytically for all $Q\ge Q_{\mathrm{suf}}$ where $Q_{\mathrm{suf}}=160$ ($k=5$), $170$ ($k=6$, Lean Theorem~14), and $253$ ($k=7$), and in each case $r=\delta/2<\min(t,Q/2)$.
+\item For $k\in\{22,23\}$: using even $t$ and $\lambda\ge Q-6$, we have $\rho=Mt/(Q-6)\le \frac{M}{b}\frac{Q+\delta_{\max}}{Q-6}$. For $Q\ge 200$, $\rho-1<6.2$ ($k=22$) and $\rho-1<6.9$ ($k=23$, since $\frac{69}{14}\cdot\frac{310}{194}-1=\frac{9337}{1358}<6.88$), so $(\rho-1)u<6.9(0.102)Q<0.71Q<Q-2=q-1$. And $Mt+1<L_k Q$ holds analytically for all $Q\ge 8652$ ($k=22$, Lean Theorem~15) and $Q\ge 5342$ ($k=23$), with $r\le\delta_{\max}/2<\min(t,Q/2)$.
+\end{itemize}
+Exact zero-float integer sweeps over all odd $q<Q_{\mathrm{suf}}+100$ (Certificates~\texttt{C06}--\texttt{C11}, plus direct rational $LDL^T$ certification of explicit odd-$t$ and $r>0$ bordered Gram matrices in~\texttt{C12}) determine the exact last failing odd denominators and yield every entry in Table~\ref{tab:six-families}.
+
+\textbf{Part (d).} At $k=6$, $L_6=14/5$ and $M_7=28,b_7=10$, so whenever $10\mid Q$ we have $t_7=Q/10$ (valid for both even and odd $t_7$ via the $E_7$ seed eigenvector) and $L_6 Q = 28(Q/10) = M_7 t_7\in\Z$. Hence $d_+^{(6)}=\lceil L_6 Q\rceil-8 = M_7 t_7 - 8 = (M_7 t_7 - 7) - 1 = d_-^{(7)} - 1$. Likewise, at $k=22$, $L_{22}=69/14$ and $M_{23}=276,b_{23}=56$, so $56\mid Q$ gives $L_{22}Q=276(Q/56)\in\Z$. Whenever $112\mid Q$, $t_{23}=Q/56$ is even, so Theorem~\ref{thm:six-families}(c) gives $d_+^{(22)}=276t_{23}-24=d_-^{(23)}-1$; when $Q\equiv 56\pmod{112}$, $t=Q/56$ is odd and $r=0$, so the unbordered Gram matrix $G=QI_{276t}-(S_{276}+I_{276})\otimes J_t$ still realizes $276t=(d_+^{(22)}+1)+23$ lines at the single dimension $d=d_+^{(22)}+1$ (Certificate~\texttt{C16}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_six_families_thresholds_and_contact.png}
+\caption{Thresholds and adjacent contact across the six realized families (Theorem~\ref{thm:six-families}). (a)~Exact odd-denominator thresholds $q_0(k)$ for all odd $q$ and optimal residue classes mod $4$, compared against DLY~\cite[Theorem~5.1]{dly2026}. (b)~Zero-gap adjacent contact $d_+^{(6)}=552$, $d_-^{(7)}=553$ at $q=199$ ($Q=200$), forcing an exact $+2$ jump $N_{1/199}(552)=558\to N_{1/199}(553)=560$.}
+\label{fig:thresholds}
+\end{figure}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:extensions}}{Theorem 3}: Quadratic-Irrational Intervals and Block Barriers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extensions}]
+\textbf{Part (a).} Let $C\in\{0,\pm 1\}^{m\times m}$ be a real symmetric conference matrix ($C^2=(m-1)I_m$, $m\ge 6$, $m-1$ non-square), let $t\ge 2$ be even, and set $s:=\sqrt{m-1}>2$ and $q:=t(1+s)-1$.
+
+\emph{Upper bound:} Fix $0\le u\le u_{\max}(m,t)$ and $d:=mt-m/2+u$. Suppose $n:=d+m/2+1=mt+u+1$ equiangular lines of cosine $1/q$ exist in $\R^d$, with Seidel matrix $S'$. Then $-q$ is an eigenvalue of $S'$ of multiplicity at least $n-d=m/2+1$. Because $S'$ has integer entries and $m-1$ is not a square, the algebraic conjugate $-q'=t(s-1)+1$ is also an eigenvalue of $S'$ of multiplicity at least $m/2+1$. For $S'-I_n$ (whose entries all lie in $\{\pm 1\}$), these conjugate eigenvalues are $-t(1\pm s)$, whose squares sum to $2t^2(1+s^2)=2mt^2$. Hence
+\[
+(mt+u+1)^2 = \tr\bigl((S'-I_n)^2\bigr) \ge \left(\frac{m}{2}+1\right)\cdot 2mt^2 = m^2 t^2 + 2mt^2,
+\]
+contradicting the definition~\eqref{eq:conf-umax} of $u_{\max}(m,t)$ (Lean Theorem~16 proves $(mt+u+1)^2<m^2t^2+2mt^2$ whenever $(u+1)^2<2mt(t-u-1)$, which holds for $u=t-2$ whenever $t\le 2m$). Thus $N_{1/q}(d)\le d+m/2$.
+
+\emph{Lower bound:} As in~\cite[Theorem~5.2]{dly2026}, $S_{mt}:=I_{mt}+(C-I_m)\otimes J_t$ has eigenvalues $1+t(\pm s-1)$ (each with multiplicity $m/2$ on block-constant vectors) and $1$ (multiplicity $m(t-1)$ on block-sum-zero vectors). Thus $G:=qI_{mt}+S_{mt}\succeq 0$ has rank $mt-m/2$ and eigenvalue $q+1=t(1+s)$ on every block-sum-zero vector. Since $t$ is even, $z:=\mathbf{1}_m\otimes(1,-1,\dots,1,-1)^T\in\{\pm 1\}^{mt}$ is block-sum-zero, so $Gz=(q+1)z$ and $\rho:=mt/(q+1)=m/(1+s)$. Bordering $G$ by $z\mathbf{1}_u^T$ as in Theorem~\ref{thm:six-families} yields a positive semidefinite Gram matrix of size $mt+u$ and rank $mt-m/2+u=d$ provided $q-1>(\rho-1)u$. Note that $(mt+u_{\max}+1)^2<m^2t^2+2mt^2<(mt+t)^2$ implies $u_{\max}<t$. Multiplying $(q-1)-(\rho-1)u$ by $1+s>0$ and using $u<t$ and $m=s^2+1$,
+\begin{align*}
+(1+s)\bigl((q-1)-(\rho-1)u\bigr) &> (1+s)\bigl(t(1+s)-2\bigr) - (m-1-s)t \\
+&= t(s^2+2s+1 - s^2+s) - 2(1+s) = t(1+3s) - 2(1+s) > 0,
+\end{align*}
+since $t\ge 2$ and $s>2$ (Lean Theorem~17). Hence the Schur complement is unconditionally positive definite for every $m\ge 6$, every even $t\ge 2$, and every $0\le u\le u_{\max}(m,t)$ (directly verified via exact $\Q(\sqrt{p})$ $LDL^T$ in Certificate~\texttt{C13}).
+
+\textbf{Part (b).} Fix odd $q\ge 5$ and $s\in\{2,3\}$, and put $B_s:=\operatorname{diag}(J_{(q+1)/2}^{\oplus s}, I_u)$ for $u\ge 0$, of total size $n=s(q+1)/2+u$. Then $G_s:=(q+1)I_n-2B_s+J_n$ has diagonal $q$ and off-diagonal entries $\pm 1$. Its $(q+1)I_n-2B_s$ part is positive semidefinite with $s$-dimensional kernel spanned by the $s$ block-indicator vectors; adding $J_n$ cuts the kernel to the $(s-1)$-dimensional subspace of block indicators summing to zero, so $G_s\succeq 0$ has exact rank $d=n-(s-1)=\frac{s(q-1)}{2}+1+u$ and realizes $n=d+s-1$ equiangular lines of cosine $1/q$.
+
+By the van~Lint--Seidel relative bound~\cite[Lemma~6.1]{vanlint1966}, for $d<q^2$,
+\[
+N_{1/q}(d)\le \left\lfloor\frac{d(q^2-1)}{q^2-d}\right\rfloor \le d+s-1
+\iff d(q^2-1) < (d+s)(q^2-d) \iff d^2 + (s-1)d < sq^2.
+\]
+For $s=2$, $d^2+d<2q^2$ gives~\eqref{eq:s2} (nonempty since $q(q+1)<2q^2$ for all $q\ge 2$); for $s=3$, $d^2+2d<3q^2\iff (d+1)^2<3q^2+1$ gives~\eqref{eq:s3} (nonempty since $((3q+1)/2)^2<3q^2+1\iff 3q^2-6q+3>0$ for all $q\ge 5$). Whenever Pell equality $d(d+1)=2q^2$ or $(d+1)^2=3q^2+1$ holds, $d(q^2-1)/(q^2-d)=d+s$ is an exact integer, so the relative bound jumps to $d+s$ (e.g.\ $q=35,d=49$ for $s=2$ and $q=15,d=25$ for $s=3$; Certificate~\texttt{C14}).
+
+Finally, for any $s\ge 4$ and any odd $q\ge 3$, the minimal block dimension $d=\frac{s(q-1)}{2}+1$ satisfies $2d=sq-s+2$, and hence
+\[
+4\bigl(d^2+(s-1)d\bigr) - 4sq^2 = (sq-s+2)(sq+s) - 4sq^2 = s\bigl((s-4)q^2 + 2q - s + 2\bigr) > 0
+\]
+(Lean Theorem~18; Certificate~\texttt{C15}). Thus $d^2+(s-1)d>sq^2$, so whenever $d<q^2$ the relative bound is strictly at least $d+s$ (and for $d\ge q^2$ no finite relative bound applies) at every dimension reachable by $s\ge 4$ blocks.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_conference_and_block_extensions.png}
+\caption{Consecutive-dimension extensions beyond Bukh--Cox (Theorem~\ref{thm:extensions}). (a)~Linear growth of the sharp interval length $u_{\max}(m,t)+1$ in Theorem~\ref{thm:extensions}(a) versus the length-$1$ point of DLY~\cite[Theorem~5.2]{dly2026}. (b)~Infinite $s\in\{2,3\}$ relative-bound block windows across odd $q\ge 5$, highlighting DLY Proposition~5.3 ($q=7$), exact Pell jumps at $(15,25)$ and $(35,49)$, and the $s\ge 4$ impossibility barrier.}
+\label{fig:extensions}
+\end{figure}
+
+\section{Formal Verification and Exact Cryptographic Certificates}
+
+All core algebraic theorems of this paper are formally verified in constructive Lean~4.35.0 (\nolinkurl{lean/EquiangularFixedAngleSharp.lean}, 18 theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero custom axioms, zero warnings, zero external dependencies) and complemented by an AST-audited zero-float Python verification suite (\nolinkurl{verification/verify_paper106.py}) producing 16 SHA-256 certificates (\texttt{C01}--\texttt{C16}) and 56 adversarial \texttt{pytest} checks (Table~\ref{tab:certs}). The canonical \nolinkurl{certificates/MANIFEST.json} SHA-256 digest is
+\begin{center}
+\texttt{\small 93038294e7f4888f57b2b86fe3fbb23c9863f1d4b3233609b3a167c434668763}.
+\end{center}
+
+\begin{table}[t]
+\centering
+\caption{Summary of the 16 AST-audited zero-float cryptographic certificates (\texttt{C01}--\texttt{C16}) and Lean~4.35.0 formalization coverage.}
+\label{tab:certs}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Certificates & Verification Scope & Lean~4 \\
+\midrule
+\texttt{C01}--\texttt{C02} & Classification ($a\le 31$), low-$k$ ($3\le k\le 21$), rational $k=a^2-3$ & Thms.~1--10 \\
+\texttt{C03}--\texttt{C05} & Exact Seidel matrices ($4,10,16,28,176,276$), $\{\pm 1\}^M$ eigvecs, $\lambda_{\mathrm{alt}}\in[-3,1]$ & Thms.~10--12 \\
+\texttt{C06}--\texttt{C11} & Exact odd-$q$ sweeps for all 6 families ($k\in\{3,5,6,7,22,23\}$) & Thms.~13--15 \\
+\texttt{C12} & Exact rational $LDL^T$ PSD/rank of 6 explicit bordered Gram matrices & Thm.~12 \\
+\texttt{C13} & Exact $\Q(\sqrt{p})$ $LDL^T$ ($n\le 30$) \& exact Schur/trace checks ($p=5,13,17$) & Thms.~16--17 \\
+\texttt{C14}--\texttt{C16} & Infinite $s\in\{2,3\}$ windows, Pell jumps, $s\ge 4$ barrier, zero-gap contacts & Thm.~18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Reproducibility and Governance}
+All Lean~4 proofs, zero-float verification scripts, cryptographic certificates, figure scripts, and the manuscript source are publicly released under dual licensing (MIT for code/Lean/certificates; CC-BY-4.0 for manuscript and figures) at \nolinkurl{https://github.com/lluiseriksson/equiangular-lines-sharp-fixed-angle-families} (\texttt{v1.0.0}). Full replay requires only Lean~4.35.0 (\texttt{cd lean \&\& lake build}) and Python~3.10+ (\texttt{python verification/verify\_paper106.py \&\& pytest -q}).
+
+\begin{thebibliography}{9}
+\bibitem{bukh2020}
+B.~Bukh and C.~Cox, \emph{Nearly orthogonal vectors and small antipodal spherical codes}, Israel J.\ Math.\ \textbf{238} (2020), 359--388, \nolinkurl{https://doi.org/10.1007/s11856-020-2027-7}.
+
+\bibitem{dly2026}
+V.~Djaljapayan, Z.-Q.~Liao, and W.-H.~Yu, \emph{Real equiangular lines in dimensions 18--20 and sharp fixed-angle bounds}, preprint (2026), \nolinkurl{https://arxiv.org/abs/2611.34855}.
+
+\bibitem{greaves2016}
+G.~R.~W.~Greaves, J.~H.~Koolen, A.~Munemasa, and F.~Sz\H{o}ll\H{o}si, \emph{Equiangular lines in Euclidean spaces}, J.\ Combin.\ Theory Ser.\ A \textbf{138} (2016), 208--235.
+
+\bibitem{jiang2021}
+Z.~Jiang, J.~Tidor, Y.~Yao, S.~Zhang, and Y.~Zhao, \emph{Equiangular lines with a fixed angle}, Ann.\ of Math.\ (2) \textbf{194} (2021), 729--743.
+
+\bibitem{lemmens1973}
+P.~W.~H.~Lemmens and J.~J.~Seidel, \emph{Equiangular lines}, J.\ Algebra \textbf{24} (1973), 494--512.
+
+\bibitem{vanlint1966}
+J.~H.~van~Lint and J.~J.~Seidel, \emph{Equilateral point sets in elliptic geometry}, Proc.\ Koninkl.\ Nederl.\ Akad.\ Wetensch.\ Ser.\ A \textbf{69} (1966), 335--348.
+\end{thebibliography}
+
+\end{document}

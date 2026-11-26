@@ -1,0 +1,79 @@
+{
+  "certificate_id": "C11",
+  "dly_threshold": 5599,
+  "status": "VERIFIED",
+  "sweep": {
+    "first_examples": [
+      {
+        "d_minus": 529,
+        "d_plus": 529,
+        "interval_len": 1,
+        "q": 109,
+        "r": 1,
+        "t": 2
+      },
+      {
+        "d_minus": 529,
+        "d_plus": 539,
+        "interval_len": 11,
+        "q": 111,
+        "r": 0,
+        "t": 2
+      },
+      {
+        "d_minus": 1081,
+        "d_plus": 1082,
+        "interval_len": 2,
+        "q": 219,
+        "r": 2,
+        "t": 4
+      },
+      {
+        "d_minus": 1081,
+        "d_plus": 1092,
+        "interval_len": 12,
+        "q": 221,
+        "r": 1,
+        "t": 4
+      },
+      {
+        "d_minus": 1081,
+        "d_plus": 1102,
+        "interval_len": 22,
+        "q": 223,
+        "r": 0,
+        "t": 4
+      },
+      {
+        "d_minus": 1633,
+        "d_plus": 1635,
+        "interval_len": 3,
+        "q": 329,
+        "r": 3,
+        "t": 6
+      },
+      {
+        "d_minus": 1633,
+        "d_plus": 1646,
+        "interval_len": 14,
+        "q": 331,
+        "r": 2,
+        "t": 6
+      },
+      {
+        "d_minus": 1633,
+        "d_plus": 1656,
+        "interval_len": 24,
+        "q": 333,
+        "r": 1,
+        "t": 6
+      }
+    ],
+    "q0_all_odd": 5267,
+    "q0_mod4_1": 5269,
+    "q0_mod4_3": 5159,
+    "sweep_max_q": 5449,
+    "valid_odd_q_count": 1389
+  },
+  "title": "Exact odd-q threshold sweep for Leech k=23: sharpens DLY q >= 5599 down to q >= 5267"
+}

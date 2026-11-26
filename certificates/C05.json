@@ -1,0 +1,14 @@
+{
+  "certificate_id": "C05",
+  "exact_eigenvalue_set": [
+    -3,
+    -2,
+    -1,
+    0,
+    1
+  ],
+  "minimum_eigenvalue": -3,
+  "pairs_checked": 930,
+  "status": "VERIFIED",
+  "title": "Exact circulant alternating-character eigenvalue certification for all even t in [2..60]"
+}

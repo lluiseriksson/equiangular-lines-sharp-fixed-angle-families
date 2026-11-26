@@ -1,0 +1,63 @@
+{
+  "certificate_id": "C16",
+  "contacts": [
+    {
+      "d_minus_upper_family": 49,
+      "d_plus_lower_family": 48,
+      "exact_adjacent_contact": true,
+      "q": 19,
+      "transition": "Clebsch_to_E7"
+    },
+    {
+      "d_minus_upper_family": 105,
+      "d_plus_lower_family": 104,
+      "exact_adjacent_contact": true,
+      "q": 39,
+      "transition": "Clebsch_to_E7"
+    },
+    {
+      "d_minus_upper_family": 553,
+      "d_plus_lower_family": 552,
+      "exact_adjacent_contact": true,
+      "q": 199,
+      "transition": "Clebsch_to_E7"
+    },
+    {
+      "d_minus_upper_family": 889,
+      "d_plus_lower_family": 888,
+      "exact_adjacent_contact": true,
+      "q": 319,
+      "transition": "Clebsch_to_E7"
+    },
+    {
+      "d_minus_upper_family": 529,
+      "d_plus_lower_family": 528,
+      "exact_adjacent_contact": true,
+      "q": 111,
+      "transition": "HS_to_Leech"
+    },
+    {
+      "d_minus_upper_family": 1081,
+      "d_plus_lower_family": 1080,
+      "exact_adjacent_contact": true,
+      "q": 223,
+      "transition": "HS_to_Leech"
+    },
+    {
+      "d_minus_upper_family": 27577,
+      "d_plus_lower_family": 27576,
+      "exact_adjacent_contact": true,
+      "q": 5599,
+      "transition": "HS_to_Leech"
+    },
+    {
+      "d_minus_upper_family": 44137,
+      "d_plus_lower_family": 44136,
+      "exact_adjacent_contact": true,
+      "q": 8959,
+      "transition": "HS_to_Leech"
+    }
+  ],
+  "status": "VERIFIED",
+  "title": "Exact adjacent-dimension contact between rational k=a^2-3 upper bound and k=a^2-2 lower bound"
+}

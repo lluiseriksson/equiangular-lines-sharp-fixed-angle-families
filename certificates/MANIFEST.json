@@ -1,0 +1,86 @@
+{
+  "certificate_count": 16,
+  "certificates": {
+    "C01": {
+      "file": "C01.json",
+      "sha256": "b0bf3e2e03c279a0a17732878059927d74bf1df0a2f1dc60e00b61b393e9a6ef",
+      "title": "Complete classification of positive-slope relative-bound integer seeds for odd a in [3..31]"
+    },
+    "C02": {
+      "file": "C02.json",
+      "sha256": "bc4728ee8d1545a1840b479a9c00c2e30b4600fe2ab33db9136001de6f24dd98",
+      "title": "Exact rational Bukh-Cox constant and slope at k = a^2 - 3 for odd a in [3..25]"
+    },
+    "C03": {
+      "file": "C03.json",
+      "sha256": "493a9743d486849e4cf2eaebadb33d7e1f9530f8a93381f440a913be4e66661b",
+      "title": "Exact two-eigenvalue Seidel matrices and {+-1}^M eigenvectors for all four a=3 seeds"
+    },
+    "C04": {
+      "file": "C04.json",
+      "sha256": "e3b06a3e3ff03aece6f4a8ab60d42f7d37b810ad33bd8e608f4b9c6cd122ebf4",
+      "title": "Exact Golay G_24 Seidel matrix certification for Higman-Sims 176 and Leech 276"
+    },
+    "C05": {
+      "file": "C05.json",
+      "sha256": "51c5b27e6d8871b2ba72db99dd3785ff648a34113aab2027b402e57870f68adf",
+      "title": "Exact circulant alternating-character eigenvalue certification for all even t in [2..60]"
+    },
+    "C06": {
+      "file": "C06.json",
+      "sha256": "2789cb157a51e1f2036cd6e0028b7f0525a9fcbad7af71c6af3164a8cd0d12d9",
+      "title": "Exact odd-q threshold sweep for Tetrahedron k=3 (M=4, a=3, b=2): all odd q >= 7"
+    },
+    "C07": {
+      "file": "C07.json",
+      "sha256": "7a267f30c94de756626c279df31df90f803a5abe11d2cb306b918ded91824674",
+      "title": "Exact odd-q threshold sweep for Petersen k=5 (M=10, a=3, b=4): all odd q >= 155 (q=3 mod 4: >= 11)"
+    },
+    "C08": {
+      "file": "C08.json",
+      "sha256": "e04531ef7436e2ae11476421224a68cd73807c6d1cd8a1e1efd7a6faa2476b9d",
+      "title": "Exact odd-q threshold sweep for Clebsch k=6 (M=16, a=3, b=6, L_6=14/5): all odd q >= 161"
+    },
+    "C09": {
+      "file": "C09.json",
+      "sha256": "f1c8221e6812479c3c9d01a253e6970920e9635fa2b443f975479596a6bc7c4d",
+      "title": "Exact odd-q threshold sweep for E7/T(8) k=7: sharpens DLY q >= 319 down to q >= 245 (even-t: 263)"
+    },
+    "C10": {
+      "file": "C10.json",
+      "sha256": "5f19032aa0cd861c705d3088f8bbc1a40f4186d1136f92cea8a5ff684b352d0e",
+      "title": "Exact odd-q threshold sweep for Higman-Sims k=22 (M=176, a=5, b=36, L_22=69/14): all odd q >= 8643"
+    },
+    "C11": {
+      "file": "C11.json",
+      "sha256": "b1dfc21846c99088cc4a199ee352c5b7ad5996ba8be81a1b2852e8b5be764ae6",
+      "title": "Exact odd-q threshold sweep for Leech k=23: sharpens DLY q >= 5599 down to q >= 5267"
+    },
+    "C12": {
+      "file": "C12.json",
+      "sha256": "de41ca789a5689543049a11839795e5273ddd626f3facc80061f49864495d3c5",
+      "title": "Direct exact rational LDL^T PSD and rank certification of explicit bordered Gram matrices (even and odd t)"
+    },
+    "C13": {
+      "file": "C13.json",
+      "sha256": "1725859b1d2566b2f03e365443862fa7edb09642adf1d6df27ea8f08ace56ca9",
+      "title": "Exact Q(sqrt(p)) LDL^T and algebraic-conjugate trace certification of conference-matrix consecutive intervals"
+    },
+    "C14": {
+      "file": "C14.json",
+      "sha256": "9b1ffef7f4d471a4c13405a61b767b5af72b8c6be44a1e50e91a54736078927e",
+      "title": "Infinite s=2 and s=3 relative-bound block families for all odd q in [5..99] and Pell-equality catches"
+    },
+    "C15": {
+      "file": "C15.json",
+      "sha256": "47e2271b79c542350c20680b00ba493ed13deea1eb3b93dc83ba8234de718201",
+      "title": "Exact s >= 4 relative-bound impossibility barrier proving sharpness of s in {2, 3}"
+    },
+    "C16": {
+      "file": "C16.json",
+      "sha256": "ff7060ad38662c3f35995e02c098f11fd018e8d7ed31e6582312d87adeb15409",
+      "title": "Exact adjacent-dimension contact between rational k=a^2-3 upper bound and k=a^2-2 lower bound"
+    }
+  },
+  "paper": "Paper 106: Complete Classification of Positive-Slope Relative-Bound Equiangular Line Families, Exact Fixed-Angle Thresholds, and Consecutive-Dimension Extensions"
+}

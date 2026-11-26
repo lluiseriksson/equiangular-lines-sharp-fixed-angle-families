@@ -1,0 +1,51 @@
+{
+  "certificate_id": "C03",
+  "seeds": [
+    {
+      "M": 4,
+      "b": 2,
+      "eig_high": 1,
+      "eig_low": -3,
+      "k": 3,
+      "name": "Tetrahedron",
+      "pm1_eigenvector_verified": true,
+      "rank_seed_complement": 1,
+      "rho_constant": "1"
+    },
+    {
+      "M": 10,
+      "b": 4,
+      "eig_high": 3,
+      "eig_low": -3,
+      "k": 5,
+      "name": "Petersen",
+      "pm1_eigenvector_verified": true,
+      "rank_seed_complement": 5,
+      "rho_constant": "5/3"
+    },
+    {
+      "M": 16,
+      "b": 6,
+      "eig_high": 5,
+      "eig_low": -3,
+      "k": 6,
+      "name": "Clebsch",
+      "pm1_eigenvector_verified": true,
+      "rank_seed_complement": 10,
+      "rho_constant": "2"
+    },
+    {
+      "M": 28,
+      "b": 10,
+      "eig_high": 9,
+      "eig_low": -3,
+      "k": 7,
+      "name": "E7_T8",
+      "pm1_eigenvector_verified": true,
+      "rank_seed_complement": 21,
+      "rho_constant": "7/3"
+    }
+  ],
+  "status": "VERIFIED",
+  "title": "Exact two-eigenvalue Seidel matrices and {+-1}^M eigenvectors for all four a=3 seeds"
+}

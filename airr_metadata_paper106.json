@@ -1,0 +1,14 @@
+{
+  "paper_number": 106,
+  "slug": "equiangular-lines-sharp-fixed-angle-families",
+  "repo": "lluiseriksson/equiangular-lines-sharp-fixed-angle-families",
+  "title": "Complete Classification of Positive-Slope Relative-Bound Equiangular Line Families, Exact Fixed-Angle Thresholds, and Consecutive-Dimension Extensions",
+  "author": "Lluis Eriksson",
+  "date": "2026-11-26",
+  "target_arxiv": "2611.34855v1",
+  "categories": ["math.CO", "math.MG"],
+  "lean_theorems": 18,
+  "certificates": 16,
+  "manifest_sha256": "93038294e7f4888f57b2b86fe3fbb23c9863f1d4b3233609b3a167c434668763",
+  "pytest_count": 56
+}

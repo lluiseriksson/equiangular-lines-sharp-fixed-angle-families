@@ -1,0 +1,79 @@
+{
+  "certificate_id": "C06",
+  "even_t_q0": 35,
+  "status": "VERIFIED",
+  "sweep": {
+    "first_examples": [
+      {
+        "d_minus": 13,
+        "d_plus": 13,
+        "interval_len": 1,
+        "q": 7,
+        "r": 0,
+        "t": 4
+      },
+      {
+        "d_minus": 17,
+        "d_plus": 17,
+        "interval_len": 1,
+        "q": 9,
+        "r": 0,
+        "t": 5
+      },
+      {
+        "d_minus": 21,
+        "d_plus": 21,
+        "interval_len": 1,
+        "q": 11,
+        "r": 0,
+        "t": 6
+      },
+      {
+        "d_minus": 25,
+        "d_plus": 25,
+        "interval_len": 1,
+        "q": 13,
+        "r": 0,
+        "t": 7
+      },
+      {
+        "d_minus": 29,
+        "d_plus": 30,
+        "interval_len": 2,
+        "q": 15,
+        "r": 0,
+        "t": 8
+      },
+      {
+        "d_minus": 33,
+        "d_plus": 34,
+        "interval_len": 2,
+        "q": 17,
+        "r": 0,
+        "t": 9
+      },
+      {
+        "d_minus": 37,
+        "d_plus": 38,
+        "interval_len": 2,
+        "q": 19,
+        "r": 0,
+        "t": 10
+      },
+      {
+        "d_minus": 41,
+        "d_plus": 43,
+        "interval_len": 3,
+        "q": 21,
+        "r": 0,
+        "t": 11
+      }
+    ],
+    "q0_all_odd": 7,
+    "q0_mod4_1": 9,
+    "q0_mod4_3": 7,
+    "sweep_max_q": 199,
+    "valid_odd_q_count": 97
+  },
+  "title": "Exact odd-q threshold sweep for Tetrahedron k=3 (M=4, a=3, b=2): all odd q >= 7"
+}

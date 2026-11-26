@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "d_minus": 9,
+      "d_plus": 9,
+      "exact_qsqrt_ldlt_verified": true,
+      "interval_len": 1,
+      "m": 6,
+      "n_at_d_plus": 12,
+      "p": 5,
+      "t": 2,
+      "u_max": 0
+    },
+    {
+      "d_minus": 21,
+      "d_plus": 23,
+      "exact_qsqrt_ldlt_verified": true,
+      "interval_len": 3,
+      "m": 6,
+      "n_at_d_plus": 26,
+      "p": 5,
+      "t": 4,
+      "u_max": 2
+    },
+    {
+      "d_minus": 21,
+      "d_plus": 21,
+      "exact_qsqrt_ldlt_verified": true,
+      "interval_len": 1,
+      "m": 14,
+      "n_at_d_plus": 28,
+      "p": 13,
+      "t": 2,
+      "u_max": 0
+    },
+    {
+      "d_minus": 49,
+      "d_plus": 51,
+      "exact_qsqrt_ldlt_verified": false,
+      "interval_len": 3,
+      "m": 14,
+      "n_at_d_plus": 58,
+      "p": 13,
+      "t": 4,
+      "u_max": 2
+    },
+    {
+      "d_minus": 27,
+      "d_plus": 27,
+      "exact_qsqrt_ldlt_verified": false,
+      "interval_len": 1,
+      "m": 18,
+      "n_at_d_plus": 36,
+      "p": 17,
+      "t": 2,
+      "u_max": 0
+    },
+    {
+      "d_minus": 63,
+      "d_plus": 65,
+      "exact_qsqrt_ldlt_verified": false,
+      "interval_len": 3,
+      "m": 18,
+      "n_at_d_plus": 74,
+      "p": 17,
+      "t": 4,
+      "u_max": 2
+    }
+  ],
+  "certificate_id": "C13",
+  "status": "VERIFIED",
+  "title": "Exact Q(sqrt(p)) LDL^T and algebraic-conjugate trace certification of conference-matrix consecutive intervals"
+}

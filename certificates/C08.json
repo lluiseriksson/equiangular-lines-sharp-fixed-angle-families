@@ -1,0 +1,79 @@
+{
+  "all_t_sweep": {
+    "first_examples": [
+      {
+        "d_minus": 26,
+        "d_plus": 26,
+        "interval_len": 1,
+        "q": 11,
+        "r": 0,
+        "t": 2
+      },
+      {
+        "d_minus": 42,
+        "d_plus": 43,
+        "interval_len": 2,
+        "q": 17,
+        "r": 0,
+        "t": 3
+      },
+      {
+        "d_minus": 58,
+        "d_plus": 60,
+        "interval_len": 3,
+        "q": 23,
+        "r": 0,
+        "t": 4
+      },
+      {
+        "d_minus": 74,
+        "d_plus": 76,
+        "interval_len": 3,
+        "q": 29,
+        "r": 0,
+        "t": 5
+      },
+      {
+        "d_minus": 90,
+        "d_plus": 93,
+        "interval_len": 4,
+        "q": 35,
+        "r": 0,
+        "t": 6
+      },
+      {
+        "d_minus": 106,
+        "d_plus": 110,
+        "interval_len": 5,
+        "q": 41,
+        "r": 0,
+        "t": 7
+      },
+      {
+        "d_minus": 122,
+        "d_plus": 127,
+        "interval_len": 6,
+        "q": 47,
+        "r": 0,
+        "t": 8
+      },
+      {
+        "d_minus": 138,
+        "d_plus": 144,
+        "interval_len": 7,
+        "q": 53,
+        "r": 0,
+        "t": 9
+      }
+    ],
+    "q0_all_odd": 161,
+    "q0_mod4_1": 89,
+    "q0_mod4_3": 163,
+    "sweep_max_q": 399,
+    "valid_odd_q_count": 166
+  },
+  "certificate_id": "C08",
+  "even_t_q0": 207,
+  "status": "VERIFIED",
+  "title": "Exact odd-q threshold sweep for Clebsch k=6 (M=16, a=3, b=6, L_6=14/5): all odd q >= 161"
+}

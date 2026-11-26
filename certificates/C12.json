@@ -1,0 +1,67 @@
+{
+  "certificate_id": "C12",
+  "realizations": [
+    {
+      "d": 34,
+      "family": "k=3_Tet",
+      "n": 37,
+      "psd_exact": true,
+      "q": 17,
+      "r": 0,
+      "t": 9,
+      "u": 1
+    },
+    {
+      "d": 46,
+      "family": "k=5_Pet",
+      "n": 51,
+      "psd_exact": true,
+      "q": 19,
+      "r": 0,
+      "t": 5,
+      "u": 1
+    },
+    {
+      "d": 43,
+      "family": "k=6_Clebsch_odd_t",
+      "n": 49,
+      "psd_exact": true,
+      "q": 17,
+      "r": 0,
+      "t": 3,
+      "u": 1
+    },
+    {
+      "d": 60,
+      "family": "k=6_Clebsch_even_t",
+      "n": 66,
+      "psd_exact": true,
+      "q": 23,
+      "r": 0,
+      "t": 4,
+      "u": 2
+    },
+    {
+      "d": 81,
+      "family": "k=7_E7_odd_t",
+      "n": 88,
+      "psd_exact": true,
+      "q": 29,
+      "r": 0,
+      "t": 3,
+      "u": 4
+    },
+    {
+      "d": 105,
+      "family": "k=7_E7_r1",
+      "n": 112,
+      "psd_exact": true,
+      "q": 37,
+      "r": 1,
+      "t": 4,
+      "u": 0
+    }
+  ],
+  "status": "VERIFIED",
+  "title": "Direct exact rational LDL^T PSD and rank certification of explicit bordered Gram matrices (even and odd t)"
+}

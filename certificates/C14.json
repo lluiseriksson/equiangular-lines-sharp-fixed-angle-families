@@ -1,0 +1,91 @@
+{
+  "certificate_id": "C14",
+  "odd_q_verified_range": [
+    5,
+    99
+  ],
+  "pell_equality_catches": [
+    {
+      "d_pell": 25,
+      "q": 15,
+      "rel_bound_jumps_to": 28,
+      "s": 3
+    },
+    {
+      "d_pell": 49,
+      "q": 35,
+      "rel_bound_jumps_to": 51,
+      "s": 2
+    }
+  ],
+  "sample_intervals": [
+    {
+      "q": 5,
+      "s2_interval": [
+        5,
+        6
+      ],
+      "s3_interval": [
+        7,
+        7
+      ]
+    },
+    {
+      "q": 7,
+      "s2_interval": [
+        7,
+        9
+      ],
+      "s3_interval": [
+        10,
+        11
+      ]
+    },
+    {
+      "q": 9,
+      "s2_interval": [
+        9,
+        12
+      ],
+      "s3_interval": [
+        13,
+        14
+      ]
+    },
+    {
+      "q": 15,
+      "s2_interval": [
+        15,
+        20
+      ],
+      "s3_interval": [
+        22,
+        24
+      ]
+    },
+    {
+      "q": 35,
+      "s2_interval": [
+        35,
+        48
+      ],
+      "s3_interval": [
+        52,
+        59
+      ]
+    },
+    {
+      "q": 99,
+      "s2_interval": [
+        99,
+        139
+      ],
+      "s3_interval": [
+        148,
+        170
+      ]
+    }
+  ],
+  "status": "VERIFIED",
+  "title": "Infinite s=2 and s=3 relative-bound block families for all odd q in [5..99] and Pell-equality catches"
+}
