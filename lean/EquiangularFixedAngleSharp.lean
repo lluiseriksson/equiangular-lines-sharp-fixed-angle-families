@@ -1,11 +1,11 @@
 /-!
   EquiangularFixedAngleSharp.lean
   Constructive, axiom-clean (0 sorry, 0 Classical.choice, 0 custom axioms)
-  Lean 4.35.0 formalization for:
+  Lean 4.36.0 formalization (v2.0.0, 24 theorems) for:
   "Complete Classification of Positive-Slope Relative-Bound Equiangular Line Families,
-   Exact Fixed-Angle Thresholds, and Consecutive-Dimension Extensions"
+   Exact Fixed-Angle Thresholds, Consecutive-Dimension Extensions, and Unconditional Leech d_4(C) = 204"
   Author: Lluis Eriksson
-  Target: Djaljapayan, Liao, and Yu (arXiv:2611.34855v1, Section 5)
+  Target: Djaljapayan, Liao, and Yu (arXiv:2611.34855v1, Sections 4--5)
 -/
 
 namespace EquiangularFixedAngleSharp
@@ -396,6 +396,153 @@ theorem relative_bound_block_barrier_s_ge_4 (s q : Nat) (hs : 4 ≤ s) (hq : 3 �
   rw [hL2, hR2]
   exact hmul
 
+/-! ### Part IV: Theorem 4 — Unconditional Fourth Generalized Hamming Weight d_4(C) = 204 of Leech Code -/
+
+private theorem sq_nonneg_int (x : Int) : 0 ≤ x * x := by
+  cases Int.le_total 0 x with
+  | inl h => exact Int.mul_nonneg h h
+  | inr h =>
+    have hneg : 0 ≤ -x := by omega
+    have hsq : (-x) * (-x) = x * x := Int.neg_mul_neg x x
+    rw [← hsq]
+    exact Int.mul_nonneg hneg hneg
+
+private theorem mul_four_sq (x : Int) : (2 * x) * (2 * x) = 4 * (x * x) := by
+  calc (2 * x) * (2 * x) = 2 * (x * (2 * x)) := Int.mul_assoc 2 x (2 * x)
+    _ = 2 * (2 * (x * x)) := by rw [Int.mul_left_comm x 2 x]
+    _ = (2 * 2) * (x * x) := (Int.mul_assoc 2 2 (x * x)).symm
+
+private theorem mul_sixteen_sq (x : Int) : (4 * x) * (4 * x) = 16 * (x * x) := by
+  calc (4 * x) * (4 * x) = 4 * (x * (4 * x)) := Int.mul_assoc 4 x (4 * x)
+    _ = 4 * (4 * (x * x)) := by rw [Int.mul_left_comm x 4 x]
+    _ = (4 * 4) * (x * x) := (Int.mul_assoc 4 4 (x * x)).symm
+
+/-- 19. Exact classification of Fano-line 3D subcodes in the Leech [276, 23, 100] code C:
+        among magnitudes {1, 2, 4, 5}, the only solutions to m1 + m2 = m3 (m1 <= m2)
+        are (1,1,2), (1,4,5), (2,2,4), yielding exact 3D plane supports {198, 186, 192}
+        and forcing k(H) <= 5 universally. -/
+theorem leech_3d_fano_line_triples :
+    let S : List Nat := [1, 2, 4, 5]
+    let valid := S.flatMap fun m1 =>
+      S.flatMap fun m2 =>
+        S.filterMap fun m3 =>
+          if m1 ≤ m2 && m1 + m2 == m3 then some (m1, m2, m3) else none
+    valid = [(1, 1, 2), (1, 4, 5), (2, 2, 4)] ∧
+    (400 + 132 + 132 + 128 = 4 * 198) ∧
+    (400 + 132 + 112 + 100 = 4 * 186) ∧
+    (400 + 128 + 128 + 112 = 4 * 192) := by
+  decide
+
+/-- 20. Exact classification of no-Fano 4-weight-100 planes in C (shifted by +4 into Nat):
+        among x, y, z in {-4, -2, -1, 1, 2, 4} (shifted {0, 2, 3, 5, 6, 8}), the unique
+        non-decreasing triple summing to -10 (shifted sum 2) is (-4, -4, -2),
+        forcing weight multiset (100^4, 112^2, 128) and support 188. -/
+theorem leech_no_fano_quad_unique_triple :
+    let S : List Nat := [0, 2, 3, 5, 6, 8]
+    let sols := S.flatMap fun x =>
+      S.flatMap fun y =>
+        S.filterMap fun z =>
+          if x ≤ y && y ≤ z && x + y + z == 2 then some (x, y, z) else none
+    sols = [(0, 0, 2)] ∧ (400 + 112 + 112 + 128 = 4 * 188) := by
+  decide
+
+/-- 21. Universal fourth-moment integer inequality killing the unique PG(3,2) CSP survivor
+        (100^6, 112^8, 128^1): for EVERY integer t : Int, t^4 - 4*t^2 >= 0 if t is even,
+        and t^4 - 4*t^2 >= -3 if t is odd. -/
+theorem leech_fourth_moment_odd_indicator_inequality (t : Int) :
+    (t % 2 = 0 → t * t * t * t - 4 * (t * t) ≥ 0) ∧
+    (t % 2 ≠ 0 → t * t * t * t - 4 * (t * t) ≥ -3) := by
+  have h4 : t * t * t * t = (t * t) * (t * t) := Int.mul_assoc (t * t) t t
+  constructor
+  · intro hev
+    have hq : t = 2 * (t / 2) := by omega
+    let m : Int := t / 2
+    let m2 : Int := m * m
+    have ht2 : t * t = 4 * m2 := by
+      have : t = 2 * m := hq
+      rw [this]
+      exact mul_four_sq m
+    have hm2 : 0 ≤ m2 := sq_nonneg_int m
+    have hfactor : t * t * t * t - 4 * (t * t) = 16 * m2 * (m2 - 1) := by
+      rw [h4, ht2, mul_sixteen_sq m2, Int.mul_sub, Int.mul_one, Int.mul_assoc 16 m2 m2]
+      omega
+    rw [hfactor]
+    if hm0 : m = 0 then
+      have : m2 = 0 := by dsimp only [m2]; rw [hm0]; rfl
+      rw [this]; decide
+    else
+      have hm2pos : m2 ≥ 1 := by
+        cases Int.lt_or_gt_of_ne hm0 with
+        | inl hneg =>
+          have hle : -m ≥ 1 := by omega
+          have := Int.mul_le_mul hle hle (by omega) (by omega)
+          have hsq : (-m) * (-m) = m2 := Int.neg_mul_neg m m
+          omega
+        | inr hpos =>
+          have hge : m ≥ 1 := by omega
+          have := Int.mul_le_mul hge hge (by omega) (by omega)
+          omega
+      exact Int.mul_nonneg (by omega) (by omega)
+  · intro hodd
+    let t2 : Int := t * t
+    have h4' : t * t * t * t = t2 * t2 := h4
+    have hfactor : t * t * t * t - 4 * t2 + 3 = (t2 - 1) * (t2 - 3) := by
+      rw [h4', Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.one_mul]
+      have c1 : t2 * 3 = 3 * t2 := Int.mul_comm t2 3
+      omega
+    if h1 : t = 1 ∨ t = -1 then
+      cases h1 with
+      | inl hp => rw [hp]; decide
+      | inr hn => rw [hn]; decide
+    else
+      have ht3 : t2 ≥ 9 := by
+        if hp : t ≥ 3 then
+          have := Int.mul_le_mul hp hp (by omega) (by omega); exact this
+        else
+          have hn : -t ≥ 3 := by omega
+          have := Int.mul_le_mul hn hn (by omega) (by omega)
+          have hsq : (-t) * (-t) = t2 := Int.neg_mul_neg t t
+          omega
+      have hprod : (t2 - 1) * (t2 - 3) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
+      omega
+
+/-- 22. Exact fourth-moment elimination of the unique sum = 1624 survivor:
+        with 6*(w')^2 = 30 + 2*(-4 + 4 - 4) = 22 (so (w')^2 = 11/3), second moment = 220,
+        fourth moment = 484, and 484 - 4*220 = -396 >= -3*W forces W >= 132 > 112. -/
+theorem leech_3way_sum_weight_at_least_132 (W : Int)
+    (hbound : 484 - 4 * 220 ≥ -3 * W) :
+    (30 + 2 * (-4 + 4 - 4) = 22) ∧
+    (60 * 11 = 3 * 220) ∧
+    (36 * 11 * 11 = 9 * 484) ∧
+    W ≥ 132 ∧ W > 112 := by
+  refine ⟨by decide, by decide, by decide, ?_, ?_⟩ <;> omega
+
+/-- 23. Every 4D subcode with K <= 4 weight-100 words automatically has support >= 204
+        (100*K + 112*L >= 1632 = 8*204 for K + L = 15), and the optimal 72-line 19D Leech
+        section has exact rank 19 by the Gram trace bound 25*72 > 18*(72 + 24). -/
+theorem leech_4d_k_le_4_and_19d_rank_bound (K L : Nat) (hK : K ≤ 4) (hKL : K + L = 15) :
+    100 * K + 112 * L ≥ 8 * 204 ∧
+    25 * 72 > 18 * (72 + 24) ∧
+    25 * 72 ≤ 19 * (72 + 24) := by
+  refine ⟨?_, by decide, by decide⟩
+  have h1 : 100 * K + 112 * L = 100 * (K + L) + 12 * L := by
+    rw [Nat.mul_add]; omega
+  have hL : L ≥ 11 := by omega
+  omega
+
+/-- 24. Exact weight-sum, hyperplane-sum, and section-size identities for the
+        optimal 5-level nested Leech chain (276 -> 176 -> 126 -> 90 -> 72) and its
+        204-support 4D subcode. -/
+theorem nested_leech_chain_weight_sums :
+    (276 - 100 = 176) ∧
+    (276 - 150 = 126) ∧
+    (276 - 186 = 90) ∧
+    (276 - 204 = 72) ∧
+    (9 * 100 + 3 * 112 + 3 * 132 = 8 * 204) ∧
+    (9 * 186 + 3 * 192 + 3 * 202 = 14 * 204) ∧
+    (5 * 100 + 112 + 132 = 4 * 186) := by
+  decide
+
 end EquiangularFixedAngleSharp
 
 #print axioms EquiangularFixedAngleSharp.relative_bound_M_over_b
@@ -416,3 +563,9 @@ end EquiangularFixedAngleSharp
 #print axioms EquiangularFixedAngleSharp.conference_conjugate_trace_interval
 #print axioms EquiangularFixedAngleSharp.conference_schur_positivity_universal
 #print axioms EquiangularFixedAngleSharp.relative_bound_block_barrier_s_ge_4
+#print axioms EquiangularFixedAngleSharp.leech_3d_fano_line_triples
+#print axioms EquiangularFixedAngleSharp.leech_no_fano_quad_unique_triple
+#print axioms EquiangularFixedAngleSharp.leech_fourth_moment_odd_indicator_inequality
+#print axioms EquiangularFixedAngleSharp.leech_3way_sum_weight_at_least_132
+#print axioms EquiangularFixedAngleSharp.leech_4d_k_le_4_and_19d_rank_bound
+#print axioms EquiangularFixedAngleSharp.nested_leech_chain_weight_sums

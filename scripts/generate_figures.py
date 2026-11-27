@@ -1,8 +1,9 @@
 """
-Generate 3 publication-grade 300-DPI figures for Paper 106:
+Generate 4 publication-grade 300-DPI figures for Paper 106 (v2.0.0):
   fig1_positive_slope_seed_classification.png
   fig2_six_families_thresholds_and_contact.png
   fig3_conference_and_block_extensions.png
+  fig4_leech_d4_and_nested_chain.png
 """
 
 from pathlib import Path
@@ -212,6 +213,68 @@ def fig3_extensions(out_dir: Path):
     plt.close(fig)
 
 
+def fig4_leech_d4_and_chain(out_dir: Path):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.2), constrained_layout=True)
+
+    # Panel (a): Exhaustive PG(3,2) 4D subcode elimination leading to d_4(C) = 204
+    stages = [
+        "All $S \\subset \\mathrm{PG}(3,2)$\n($K \\geq 5$)",
+        "Plane-valid\n($k(H) \\leq 5$)",
+        "Weight-sum $\\leq 1624$\n(supp $\\leq 203$)",
+        "After 4th-moment\n($W \\geq 132 > 112$)",
+    ]
+    counts = [30827, 17243, 420]
+    colors = ["#2471a3", "#2e86c1", "#d35400"]
+    x = np.arange(len(stages))
+    bars = ax1.bar(x[:3], counts, width=0.52, color=colors, edgecolor="black", linewidth=0.6)
+    ax1.set_yscale("log")
+    ax1.set_ylim(0.8, 150000)
+    labels_txt = ["30,827", "17,243", "420\n(unique $K=6$)"]
+    for bar, lbl, val in zip(bars, labels_txt, counts):
+        ax1.text(bar.get_x() + bar.get_width() / 2, val * 1.35, lbl,
+                 ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#1c2833")
+    # Plot exact 0 survivors at stage 4 as a clean baseline badge rather than a height-1 bar on log scale
+    ax1.plot([3 - 0.26, 3 + 0.26], [1.0, 1.0], color="#196f3d", lw=3.0, solid_capstyle="butt")
+    ax1.scatter([3], [1.0], color="#196f3d", s=55, zorder=6)
+    ax1.text(3, 1.85, "0 survivors\n($d_4(C) \\geq 204$)", ha="center", va="bottom",
+             fontsize=8.0, fontweight="bold", color="#145a32",
+             bbox=dict(boxstyle="round,pad=0.25", facecolor="#eafaf1", edgecolor="#196f3d"))
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(stages, fontsize=8.0)
+    ax1.set_ylabel("Surviving 4D subcode patterns (log scale)")
+    ax1.set_title(r"(a) Unconditional Elimination of Support $\leq 203$ in $\mathrm{PG}(3,2)$")
+
+    # Panel (b): Five-level nested optimal Leech section chain 23D -> 19D + 18D break
+    dims = [23, 22, 21, 20, 19, 18]
+    leech_axes = [276, 176, 126, 90, 72, 56]
+    exact_Nd = [276, 176, 126, 90, 72, 57]
+    ax2.plot(dims, exact_Nd, color="#c0392b", lw=2.0, ls="--", marker="s", markersize=5.5,
+             label=r"Exact maximum $N(d)$ (DLY 2026)")
+    ax2.plot(dims[:5], leech_axes[:5], color="#196f3d", lw=2.6, marker="o", markersize=7.0,
+             label=r"Nested Leech chain ($d_j = 0,100,150,186,204$)")
+    ax2.scatter([18], [56], color="#d35400", s=75, marker="D", zorder=6,
+                label=r"5D octad extension: $56 < 57 = N(18)$")
+    for d_v, a_v, dy in [(23, 276, 12), (22, 176, 12), (21, 126, 12), (20, 90, 12), (19, 72, 16)]:
+        ax2.annotate(f"{a_v}", (d_v, a_v), xytext=(d_v, a_v + dy), ha="center",
+                     fontsize=8.2, fontweight="bold", color="#145a32")
+    ax2.annotate("NEW $d_4(C)=204$\n$V_{19}=\\ker(y_a,y_{O_1},y_b,y_{O_2})$\n$72 = N(19)$ exact",
+                 xy=(19, 72), xytext=(20.6, 198), fontsize=7.8, ha="center",
+                 bbox=dict(boxstyle="round,pad=0.32", facecolor="#eafaf1", edgecolor="#196f3d"),
+                 arrowprops=dict(arrowstyle="->", color="#196f3d", lw=1.1))
+    ax2.annotate("56 vs. 57", xy=(18, 56), xytext=(18.45, 22), fontsize=7.8, color="#a04000", fontweight="bold",
+                 arrowprops=dict(arrowstyle="->", color="#d35400", lw=0.9))
+    ax2.set_xlim(23.5, 17.5)
+    ax2.set_ylim(10, 310)
+    ax2.set_xticks(dims)
+    ax2.set_xlabel(r"Ambient dimension $d$ (decreasing along nested chain)")
+    ax2.set_ylabel(r"Number of real equiangular lines")
+    ax2.set_title(r"(b) Five-Level Optimal Nested Leech Chain ($d = 23 \to 19$)")
+    ax2.legend(loc="upper right", framealpha=0.94, fontsize=7.6)
+
+    fig.savefig(out_dir / "fig4_leech_d4_and_nested_chain.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent.parent
     out = root.joinpath("paper").joinpath("figures")
@@ -219,4 +282,5 @@ if __name__ == "__main__":
     fig1_classification(out)
     fig2_thresholds_and_contact(out)
     fig3_extensions(out)
-    print("GENERATED_3_FIGURES_P106")
+    fig4_leech_d4_and_chain(out)
+    print("GENERATED_4_FIGURES_P106_V2")

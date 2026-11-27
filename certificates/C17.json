@@ -1,0 +1,83 @@
+{
+  "certificate_id": "C17",
+  "fano_line_3d_solutions": [
+    {
+      "magnitudes": [
+        1,
+        1,
+        2
+      ],
+      "num_wt100": 4,
+      "support": 198,
+      "weight_sum": 792,
+      "weights": [
+        100,
+        100,
+        100,
+        100,
+        128,
+        132,
+        132
+      ]
+    },
+    {
+      "magnitudes": [
+        1,
+        4,
+        5
+      ],
+      "num_wt100": 5,
+      "support": 186,
+      "weight_sum": 744,
+      "weights": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        112,
+        132
+      ]
+    },
+    {
+      "magnitudes": [
+        2,
+        2,
+        4
+      ],
+      "num_wt100": 4,
+      "support": 192,
+      "weight_sum": 768,
+      "weights": [
+        100,
+        100,
+        100,
+        100,
+        112,
+        128,
+        128
+      ]
+    }
+  ],
+  "max_wt100_in_any_3d_plane": 5,
+  "no_fano_4_wt100_unique_solution": {
+    "signed_inner_products": [
+      -4,
+      -4,
+      -2
+    ],
+    "support": 188,
+    "weight_sum": 752,
+    "weights": [
+      100,
+      100,
+      100,
+      100,
+      112,
+      112,
+      128
+    ]
+  },
+  "status": "VERIFIED",
+  "title": "Exact 3D plane classification for the Co_3-invariant Leech [276, 23, 100] code (k(H) <= 5)"
+}

@@ -1,7 +1,8 @@
 """
-Adversarial verification and AST zero-float / Lean axiom audit test suite for Paper 106.
-Covers all 16 certificates, mathematical edge cases, Pell-equation jumps, odd-t realizations,
-strict zero-float AST audit, and Lean 4 axiom cleanliness (56 tests).
+Adversarial verification and AST zero-float / Lean axiom audit test suite for Paper 106 (v2.0.0).
+Covers all 20 certificates, mathematical edge cases, Pell-equation jumps, odd-t realizations,
+unconditional Leech d_4(C)=204 & 5-level nested chain, strict zero-float AST audit,
+and Lean 4.36.0 axiom cleanliness (64 tests).
 """
 
 import ast
@@ -21,24 +22,24 @@ CERT_DIR = ROOT.joinpath("certificates")
 MANIFEST = json.loads(CERT_DIR.joinpath("MANIFEST.json").read_text(encoding="utf-8"))
 CERTS = {
     cid: json.loads(CERT_DIR.joinpath(f"{cid}.json").read_text(encoding="utf-8"))
-    for cid in [f"C{i:02d}" for i in range(1, 17)]
+    for cid in [f"C{i:02d}" for i in range(1, 21)]
 }
 
 
 # --- 1. Manifest & SHA-256 integrity (tests 1..4) ---
-def test_01_manifest_has_16_certificates():
-    assert MANIFEST["certificate_count"] == 16
-    assert len(MANIFEST["certificates"]) == 16
+def test_01_manifest_has_20_certificates():
+    assert MANIFEST["certificate_count"] == 20
+    assert len(MANIFEST["certificates"]) == 20
 
 
-def test_02_all_16_sha256_digests_match():
+def test_02_all_20_sha256_digests_match():
     for cid, meta in MANIFEST["certificates"].items():
         data = CERTS[cid]
         digest = hashlib.sha256(vp.canonical_json(data).encode("utf-8")).hexdigest()
         assert digest == meta["sha256"]
 
 
-def test_03_all_16_certificates_verified_status():
+def test_03_all_20_certificates_verified_status():
     for cid in CERTS:
         assert CERTS[cid]["status"] == "VERIFIED"
 
@@ -123,7 +124,7 @@ def test_12_lean_file_zero_sorry_zero_classical_zero_custom_axioms():
     assert not re.search(r"\bsorry\b", stripped)
     assert not re.search(r"\baxiom\b", stripped)
     assert "Classical.choice" not in stripped
-    assert len(re.findall(r"(?m)^theorem\s+", stripped)) == 18
+    assert len(re.findall(r"(?m)^theorem\s+", stripped)) == 24
 
 
 # --- 3. Theorem 1: Positive-Slope Relative-Bound Classification (tests 13..22) ---
@@ -410,3 +411,79 @@ def test_56_k22_small_example_q71_exact():
     assert d_minus == 330 and d_plus == 331
     # Check Schur PD at u=1 with lambda >= Q - 6 = 66: rho = 352/66 = 16/3, (rho-1)*1 = 13/3 < 70 = q-1!
     assert Fraction(70, 1) > (Fraction(352, 66) - 1) * 1
+
+
+# --- 6. Theorem 4: Unconditional Leech d_4(C) = 204 & Five-Level Nested Chain (tests 57..64) ---
+def test_57_c17_leech_3d_plane_classification():
+    assert CERTS["C17"]["max_wt100_in_any_3d_plane"] == 5
+    assert [r["support"] for r in CERTS["C17"]["fano_line_3d_solutions"]] == [198, 186, 192]
+    assert CERTS["C17"]["no_fano_4_wt100_unique_solution"]["support"] == 188
+
+
+def test_58_c18_pg32_exhaustive_csp_unique_survivor():
+    assert CERTS["C18"]["full_non100_weight_domain"] == [112, 128, 132, 144, 148, 164, 176, 276]
+    assert CERTS["C18"]["total_subsets_checked"] == 32767
+    assert CERTS["C18"]["max_K_possible"] == 9
+    assert CERTS["C18"]["survivors_with_sum_le_1624"] == 420
+    assert CERTS["C18"]["all_survivors_3pair_and_wt112_verified"] is True
+    sig = CERTS["C18"]["unique_survivor_signature"]
+    assert sig["K"] == 6 and sig["weight_sum"] == 1624 and sig["support"] == 203
+    assert sig["zero_sum_quads"] == 3 and sig["fano_lines"] == 0
+
+
+def test_59_c19_fourth_moment_eliminates_203():
+    assert CERTS["C19"]["scaled_6x6_gram_is_psd"] is True
+    assert CERTS["C19"]["scaled_6x6_gram_rank"] == 4
+    assert CERTS["C19"]["w_prime_norm_sq"] == "11/3"
+    assert CERTS["C19"]["second_moment_sum_t2"] == 220
+    assert CERTS["C19"]["fourth_moment_sum_t4"] == 484
+    assert CERTS["C19"]["forced_3way_weight_lower_bound"] == 132
+    assert CERTS["C19"]["proves_d4_C_ge_204"] is True
+
+
+def test_60_fourth_moment_universal_integer_inequality_sweep():
+    for t in range(-50, 51):
+        val = t * t * t * t - 4 * t * t
+        if t % 2 == 0:
+            assert val >= 0
+        else:
+            assert val >= -3
+
+
+def test_61_c20_optimal_19d_72_axis_section():
+    assert CERTS["C20"]["support_d4"] == 204
+    assert CERTS["C20"]["surviving_axes_19d"] == 72
+    assert CERTS["C20"]["exact_real_gram_rank_19d"] == 19
+    assert CERTS["C20"]["exact_real_gram_is_psd_19d"] is True
+    assert CERTS["C20"]["O1_cap_O2_size"] == 2
+    assert CERTS["C20"]["all_10_matching_octads_verified"] is True
+    assert CERTS["C20"]["all_4_normals_unit_eval_range_verified"] is True
+    o1 = set(CERTS["C20"]["octad_O1_indices"])
+    o2 = set(CERTS["C20"]["octad_O2_indices"])
+    assert o1 & o2 == {CERTS["C20"]["point_a"], CERTS["C20"]["point_b"]}
+
+
+def test_62_c20_4d_subcode_and_hyperplane_spectra():
+    wts = CERTS["C20"]["subcode_4d_weights"]
+    hyps = CERTS["C20"]["hyperplane_15_supports"]
+    assert wts == [100] * 9 + [112] * 3 + [132] * 3
+    assert sum(wts) == 8 * 204
+    assert hyps == [186] * 9 + [192] * 3 + [202] * 3
+    assert sum(hyps) == 14 * 204
+
+
+def test_63_c20_five_level_nested_chain_attains_N_d():
+    chain = CERTS["C20"]["nested_chain"]
+    assert [(r["dim"], r["leech_axes"], r["attains_N_d"]) for r in chain] == [
+        (23, 276, True),
+        (22, 176, True),
+        (21, 126, True),
+        (20, 90, True),
+        (19, 72, True),
+        (18, 56, False),
+    ]
+
+
+def test_64_c20_dim18_56_axis_probe_exact_rank():
+    assert CERTS["C20"]["dim18_56_axes_exact_rank"] == 18
+    assert CERTS["C20"]["dim18_56_axes_is_psd"] is True

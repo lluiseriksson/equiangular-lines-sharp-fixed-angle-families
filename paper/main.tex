@@ -27,16 +27,18 @@
 \DeclareMathOperator{\rk}{rank}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\Circ}{Circ}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
 
-\title{\textbf{Complete Classification of Positive-Slope Relative-Bound Equiangular Line Families, Exact Fixed-Angle Thresholds, and Consecutive-Dimension Extensions}}
-\author{Lluis Eriksson\thanks{Independent Researcher, AIRR Frontier Lab (\nolinkurl{https://airr.science}). Developed under the \texttt{AIRR-FOUNDER-1.0} open-science standard with transparent Google Antigravity assistance; all mathematical proofs, Lean 4.35.0 formalizations, and zero-float exact rational certificates are machine-checked and publicly archived at \nolinkurl{https://github.com/lluiseriksson/equiangular-lines-sharp-fixed-angle-families}.}}
-\date{November 26, 2026}
+\title{\textbf{Complete Classification of Positive-Slope Relative-Bound Equiangular Line Families, Exact Fixed-Angle Thresholds, Consecutive-Dimension Extensions, and Unconditional Leech $d_4(C) = 204$}}
+\author{Lluis Eriksson\thanks{Independent Researcher, AIRR Frontier Lab (\nolinkurl{https://airr.science}). Developed under the \texttt{AIRR-FOUNDER-1.0} open-science standard with transparent Google Antigravity assistance; all mathematical proofs, Lean 4.36.0 formalizations, and zero-float exact rational certificates are machine-checked and publicly archived at \nolinkurl{https://github.com/lluiseriksson/equiangular-lines-sharp-fixed-angle-families}. Version~2 (November~27, 2026) adds Theorem~\ref{thm:leech-d4} (unconditional proof of $d_4(C)=204$ and explicit optimal five-level nested Leech chain through $\R^{19}$), six additional Lean~4.36.0 theorems, Certificates~\texttt{C17}--\texttt{C20}, and Figure~\ref{fig:leech-d4}.}}
+\date{November 27, 2026 (Version 2)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Djaljapayan, Liao, and Yu (\texttt{arXiv:2611.34855v1}, Section~5) combine repeated-Seidel-block constructions with the Bukh--Cox coherence bound to establish exact fixed-angle values $N_{1/q}(d)=d+k$ on linearly growing intervals of consecutive dimensions for $k=7$ (all odd $q\ge 319$) and $k=23$ (all odd $q\ge 5599$), together with a single-dimension quadratic-irrational family from symmetric conference matrices (Theorem~5.2) and two isolated values at cosine $1/7$ (Proposition~5.3). We systematically complete and sharpen every component of that program. First, we prove an exact linear-in-$a$ classification theorem showing that among all nontrivial relative-bound two-eigenvalue equiangular seeds $(k,M,a)$ ($2\le k\le a^2-2$, $M\le \binom{k+1}{2}$), positive Bukh--Cox interval slope $L_k>M/b$ holds if and only if $k\in\{3,5,6,7\}$ for $a=3$ and exclusively $k\in\{a^2-3,a^2-2\}$ for every odd $a\ge 5$; moreover, the submaximal branch $k=a^2-3$ always yields an exact rational Bukh--Cox constant $L_{a^2-3}=\frac{(a^2-2)(a+1)}{(a-1)(a+2)}$ and exact rational slope $\frac{a(a+1)}{(a-1)(a+2)(a^2+a-3)}$. Second, by proving the exact alternating-character eigenvalue range $\lambda_{\mathrm{alt}}(A)\in\{-3,-2,-1,0,1\}$ for every even-order circulant $A$ (sharpening $Q-2r$ to $Q-6$), replacing the crude $r<t$ bound with $r\le b-1$, and constructing explicit $\{\pm 1\}^M$ seed eigenvectors $Sv=-av$ that enable odd-$t$ block repetitions with constant Schur ratio $\rho=k/a$, we obtain four new infinite fixed-angle families missed in \texttt{arXiv:2611.34855v1}---Tetrahedron $k=3$ ($q\ge 7$), Petersen $k=5$ ($q\ge 155$; $q\ge 11$ for $q\equiv 3\pmod 4$), Clebsch $k=6$ ($q\ge 161$; $q\ge 89$ for $q\equiv 1\pmod 4$), and Higman--Sims $k=22$ ($q\ge 8643$)---while sharpening both existing thresholds ($k=7$: $319\to 245$, and $125$ for $q\equiv 1\pmod 4$; $k=23$: $5599\to 5267$) and uncovering an exact zero-gap adjacent-dimension contact $d_+^{(6)}+1=d_-^{(7)}$ ($10\mid Q$) and $d_+^{(22)}+1=d_-^{(23)}$ ($112\mid Q$, with single-point $+2$ jump for all $56\mid Q$). Third, we upgrade Theorem~5.2 from a single dimension $d=mt-m/2$ to an entire consecutive interval of length $(\sqrt{m^2+2m}-m)t+O(1)$ for every even $t\ge 2$, generalize Proposition~5.3 to infinite $s\in\{2,3\}$ relative-bound block windows for every odd $q\ge 5$ (identifying exact Pell-equation boundary jumps such as $(q,d)=(15,25)$ and $(35,49)$), and prove an exact $s\ge 4$ impossibility barrier for all nontrivial ($s\ge 2$) block constructions. Every algebraic theorem is formally proved in constructive Lean~4.35.0 (18 theorems, 0~\texttt{sorry}, 0~\texttt{Classical.choice}, 0 custom axioms) and backed by 16 AST-audited zero-float SHA-256 certificates and 56 adversarial tests.
+Djaljapayan, Liao, and Yu (\texttt{arXiv:2611.34855v1}) determined $N(18)=57$, $N(19)=72$, and $N(20)=90$, computed the first three generalized Hamming weights $(100,150,186)$ of the $\mathrm{Co}_3$-invariant Leech $[276,23,100]$ binary evaluation code $C$, and combined repeated-Seidel-block constructions with the Bukh--Cox coherence bound (Section~5) to establish exact fixed-angle values $N_{1/q}(d)=d+k$ on linearly growing intervals for $k=7$ (all odd $q\ge 319$) and $k=23$ (all odd $q\ge 5599$), together with a single-dimension quadratic-irrational family from symmetric conference matrices (Theorem~5.2) and two isolated values at cosine $1/7$ (Proposition~5.3). We systematically complete and sharpen every component of that program. First (Theorem~\ref{thm:classification}), we prove an exact linear-in-$a$ classification showing that among all nontrivial relative-bound two-eigenvalue equiangular seeds $(k,M,a)$ ($2\le k\le a^2-2$, $M\le \binom{k+1}{2}$), positive Bukh--Cox slope $L_k>M/b$ holds if and only if $k\in\{3,5,6,7\}$ for $a=3$ and exclusively $k\in\{a^2-3,a^2-2\}$ for every odd $a\ge 5$; on the submaximal branch $k=a^2-3$, $L_{a^2-3}=\frac{(a^2-2)(a+1)}{(a-1)(a+2)}$ and its slope $\frac{a(a+1)}{(a-1)(a+2)(a^2+a-3)}$ are exact rational. Second (Theorem~\ref{thm:six-families}), via the exact alternating-character range $\lambda_{\mathrm{alt}}(A)\in\{-3,-2,-1,0,1\}$ (sharpening $Q-2r$ to $Q-6$), $r\le b-1$, and explicit $\{\pm 1\}^M$ seed eigenvectors $Sv=-av$ enabling odd-$t$ repetitions with constant Schur ratio $\rho=k/a$, we obtain four new infinite families---Tetrahedron $k=3$ ($q\ge 7$), Petersen $k=5$ ($q\ge 155$; $q\ge 11$ for $q\equiv 3\pmod 4$), Clebsch $k=6$ ($q\ge 161$; $q\ge 89$ for $q\equiv 1\pmod 4$), and Higman--Sims $k=22$ ($q\ge 8643$)---while sharpening both published thresholds ($k=7$: $319\to 245$, and $125$ for $q\equiv 1\pmod 4$; $k=23$: $5599\to 5267$) and proving exact zero-gap adjacent contact $d_+^{(6)}+1=d_-^{(7)}$ ($10\mid Q$) and $d_+^{(22)}+1=d_-^{(23)}$ ($112\mid Q$, single-point $+2$ jump for $56\mid Q$). Third (Theorem~\ref{thm:extensions}), we upgrade Theorem~5.2 to consecutive intervals of length $(\sqrt{m^2+2m}-m)t+O(1)$ for every even $t\ge 2$, generalize Proposition~5.3 to infinite $s\in\{2,3\}$ relative-bound block windows for all odd $q\ge 5$ (identifying exact Pell boundary jumps $(15,25)$ and $(35,49)$), and prove an exact $s\ge 4$ impossibility barrier. Fourth (Theorem~\ref{thm:leech-d4}, added in Version~2), we prove unconditionally---independently of the $23$-Niemeier classification of $N(19)=72$---that the fourth generalized Hamming weight of the Leech code is $d_4(C)=204$, eliminating all $420$ isomorphic $\mathrm{PG}(3,2)$ constraint-satisfaction survivors at support $203$ via the universal fourth-moment integer inequality $t^4-4t^2\ge -3\cdot\mathbf{1}_{t\text{ odd}}$, and explicitly construct the four-normal section $V_{19}=\ker(y_a,y_{O_1},y_b,y_{O_2})$ (with $O_1\cap O_2=\{a,b\}$) of $72=N(19)$ axes of exact rank~$19$, extending the optimal nested Leech chain across all five dimensions $23\to 19$ ($276\to 176\to 126\to 90\to 72$) before dropping to $56<57=N(18)$ in $\R^{18}$. Every core algebraic theorem is formally proved in constructive Lean~4.36.0 (24 theorems, 0~\texttt{sorry}, 0~\texttt{Classical.choice}, 0 custom axioms) and backed by 20 AST-audited zero-float SHA-256 certificates and 64 adversarial tests.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -152,6 +154,22 @@ N_{1/q}(d) &= d+1 &&\text{for all } d\in\Z \text{ with } q\le d \text{ and } d(d
 N_{1/q}(d) &= d+2 &&\text{for all } d\in\Z \text{ with } \tfrac{3q-1}{2}\le d \text{ and } (d+1)^2<3q^2+1. \label{eq:s3}
 \end{align}
 The strict inequalities in~\eqref{eq:s2}--\eqref{eq:s3} are sharp: whenever Pell equality $d(d+1)=2q^2$ (first odd instance $q=35,d=49$) or $(d+1)^2=3q^2+1$ (first odd instance $q=15,d=25$) occurs, the relative bound jumps strictly to $d+s$. Conversely, for every $s\ge 4$ and every odd $q\ge 3$, the $s$-block lower endpoint $d=\frac{s(q-1)}{2}+1$ satisfies $d^2+(s-1)d>sq^2$, so whenever $d<q^2$ the relative bound strictly exceeds $d+s-1$; thus nontrivial ($s\ge 2$) block-diagonal constructions meet the relative bound \textbf{if and only if} $s\in\{2,3\}$.
+\end{enumerate}
+\end{theorem}
+
+Our fourth theorem (new in Version~2) resolves the exact fourth generalized Hamming weight $d_4(C)$ of the $\mathrm{Co}_3$-invariant Leech $[276,23,100]$ binary evaluation code $C = L^*/2L^* \subset \F_2^{276}$~\cite[Sections~4.4--4.5]{dly2026,hppt1993} unconditionally and extends the optimal nested Leech section chain into dimension~$19$.
+
+\begin{theorem}[Unconditional Leech $d_4(C)=204$ and Optimal Five-Level Nested Chain]\label{thm:leech-d4}
+Let $C = L^*/2L^* \subset \F_2^{276}$ be the $\mathrm{Co}_3$-invariant binary $[276,23,100]$ evaluation code of the $276$ Leech equiangular axes~\cite[Section~4.4]{dly2026}.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Unconditional lower bound $d_4(C)\ge 204$.} Every $4$-dimensional subcode $D\subset C$ has support size $|\supp D|\ge 204$, proved directly by $3$-dimensional plane classification, exhaustive $\mathrm{PG}(3,2)$ constraint satisfaction, and the universal fourth-moment integer inequality $t^4-4t^2\ge -3\cdot\mathbf{1}_{t\text{ odd}}$, completely independent of the $23$-Niemeier classification of $N(19)=72$. Consequently, no $19$-dimensional section of the $276$ Leech axes contains $73$ lines.
+\item[\textup{(b)}] \emph{Explicit optimal $19$-dimensional Leech section ($72=N(19)$) and $18$-dimensional break.} Let $G_{23}$ be the punctured binary Golay code and let $y_a,y_O\in L^*$ denote the standard point and octad weight-$100$ lifts~\cite[Section~4.5]{dly2026}. For any weight-$8$ octad $O_1\in G_{23}$, any distinct $a,b\in O_1$, and any of the $10$ weight-$8$ octads $O_2\in G_{23}$ satisfying $O_1\cap O_2=\{a,b\}$, the four lifts $(y_a,y_{O_1},y_b,y_{O_2})$ generate a $4$-dimensional subcode of exact support $204$ (hence $d_4(C)=204$), weight spectrum $[100^9,112^3,132^3]$, and $15$-hyperplane support spectrum $[186^9,192^3,202^3]$. Its real common kernel $V_{19}=\ker(y_a,y_{O_1},y_b,y_{O_2})$ contains exactly $72=N(19)$ axes of exact rank~$19$, extending~\cite[Section~4.5]{dly2026} to the optimal five-level nested Leech chain
+\[
+\dim V:\; 23 \to 22 \to 21 \to 20 \to 19
+\qquad\Longleftrightarrow\qquad
+\#\text{ axes}:\; 276 \to 176 \to 126 \to 90 \to 72.
+\]
+Appending a third octad $O_3$ yields $56$ axes of exact rank~$18$ (support $220$, one below $N(18)=57$).
 \end{enumerate}
 \end{theorem}
 
@@ -299,16 +317,46 @@ Finally, for any $s\ge 4$ and any odd $q\ge 3$, the minimal block dimension $d=\
 \label{fig:extensions}
 \end{figure}
 
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:leech-d4}}{Theorem 4}: Unconditional \texorpdfstring{$d_4(C)=204$}{d\_4(C)=204} and Five-Level Nested Leech Chain}
+
+\begin{proof}[Proof of Theorem~\ref{thm:leech-d4}]
+\textbf{Part (a): Unconditional proof of $d_4(C)\ge 204$.} By~\cite[Lemma~4.3; Eqs.~(4.7)--(4.13)]{dly2026} (see also~\cite{cs1999,hppt1993}), every nonzero codeword of $C=L^*/2L^*$ has weight in $\{100,\allowbreak 112,\allowbreak 128,\allowbreak 132,\allowbreak 144,\allowbreak 148,\allowbreak 164,\allowbreak 176,\allowbreak 276\}$, every $y\in L^*\setminus\{0\}$ satisfies $y^2\ge 5/3$, every weight-$100$ word $a\in C$ lifts uniquely (up to sign) to $y_a\in L^*$ with $y_a^2=5/3$ and evaluations $\langle y_a,v_i\rangle\in\{0,\pm 1\}$, and any two distinct weight-$100$ words $a,b\in C$ satisfy $36\langle y_a,y_b\rangle^2 = 100 - \tfrac{3}{4}\wt(a+b)$, so $|6\langle y_a,y_b\rangle|\in\{5,4,2,1\}$ matches $\wt(a+b)\in\{100,112,128,132\}$.
+
+\emph{Step~1 (Exact $3$-dimensional plane classification).} Let $H\subset C$ be any $3$-dimensional subcode with $k(H)$ weight-$100$ words. If $H$ contains a Fano line $\{a,b,c=a+b\}$ of weight-$100$ words (with signs chosen so $y_c=y_a+y_b$) and a fourth weight-$100$ word $d\notin\{a,b,c\}$, then the three magnitudes $m_1,m_2,m_3\in\{1,2,4,5\}$ of $6\langle y_d,y_x\rangle$ ($x\in\{a,b,c\}$) must satisfy $m_i+m_j=m_\ell$. Exhaustion over $\{1,2,4,5\}$ leaves exactly three solutions (Lean Theorem~19; Certificate~\texttt{C17}): $(1,4,5)$ giving weights $(100^5,112,132)$ and support~$186$; $(2,2,4)$ giving $(100^4,112,128^2)$ and support~$192$; and $(1,1,2)$ giving $(100^4,128,132^2)$ and support~$198$. In particular, $k(H)\le 5$ universally. If $H$ contains no Fano line of weight-$100$ words, translating by one element forces $k(H)\le 4$; when $k(H)=4$, we have $a_1+a_2+a_3+a_4=0$. If all eight signed sums $y_1\pm y_2\pm y_3\pm y_4$ were nonzero in $2L^*$, each would have squared norm $\ge 20/3$, whereas choosing the signs of $y_1,y_2$ to make $\langle y_1,y_2\rangle=-|\langle y_1,y_2\rangle|<0$ and averaging over the signs of $y_3,y_4$ yields average squared norm $20/3-2|\langle y_1,y_2\rangle|<20/3$, a contradiction. Hence (absorbing signs) $y_1+y_2+y_3+y_4=0$, so for each $i$, $\sum_{j\neq i}6\langle y_i,y_j\rangle=-10$ with terms in $\{\pm 1,\pm 2,\pm 4\}$. The unique non-decreasing solution is $(-4,-4,-2)$ (Lean Theorem~20; Certificate~\texttt{C17}), forcing weights $(100^4,112^2,128)$ and support~$188$.
+
+\emph{Step~2 (Exhaustive $\mathrm{PG}(3,2)$ constraint satisfaction).} Let $D\subset C$ be a $4$-dimensional subcode with $K$ weight-$100$ words, so $8|\supp D|=\sum_{x\in D\setminus\{0\}}\wt(x)$ (by the standard generalized Hamming weight sum identity~\cite{wei1991}). If $K\le 4$, then $8|\supp D|\ge 100K+112(15-K)\ge 1632=8\cdot 204$ (Lean Theorem~23). For $K\ge 5$, testing all $30{,}827$ subsets of $\mathrm{PG}(3,2)$ of size $K\ge 5$ (among all $32{,}767$ nonempty subsets) against Step~1's plane constraints leaves $17{,}243$ plane-valid subsets (proving $K\le 9$). Allowing the \emph{complete} set of non-$100$ nonzero Leech weights $\{112,128,132,144,148,164,176,276\}$ and imposing pairwise sum restrictions $\wt(a+b)\in\{112,128,132\}$ and $8\mid\sum\wt(x)$ leaves $420$ solutions with $\sum\wt(x)\le 1624$, \emph{all} isomorphic under $\mathrm{GL}(4,2)$ to the single signature (Certificate~\texttt{C18}): $K=6$, $\sum\wt(x)=1624$ ($|\supp D|=203$), zero Fano lines, weight multiset $(100^6,112^8,128^1)$, and three pairs $(a_1,b_1),(a_2,b_2),(a_3,b_3)$ sharing the unique weight-$128$ sum $z=a_i+b_i$ with three zero-sum quads $(a_i,b_i,a_j,b_j)$. Moreover, $a_1+a_2+a_3$ cannot equal $0$ (no Fano line), cannot equal $z=a_1+b_1$ (else $b_1=a_2+a_3$, contradicting no Fano line), and cannot lie in $S=\{a_1,b_1,a_2,b_2,a_3,b_3\}$ (else four words in $S$ would sum to $0$ without being a pair union, forcing a fourth quad), so $a_1+a_2+a_3$ must be one of the eight weight-$112$ words (also directly asserted for all $420$ survivors in~\texttt{C18}).
+
+\emph{Step~3 (Fourth-moment elimination of support $203$).} In the unique survivor above, applying Step~1 to quad $\{a_1,b_1,a_2,b_2\}$ fixes signs so that $y_{a_1}+y_{b_1}=-(y_{a_2}+y_{b_2})=u$ (with $6u^2=10+10-4=16$), $6\langle y_{a_1},y_{b_1}\rangle=6\langle y_{a_2},y_{b_2}\rangle=-2$, and all $(1,2)$ cross inner products equal $-4$. Applying Step~1 to $\{a_1,b_1,a_3,b_3\}$ gives $\epsilon_1 y_{a_1}+\epsilon_2 y_{b_1}+\epsilon_3 y_{a_3}+\epsilon_4 y_{b_3}=0$; preserving $6\langle \epsilon_1 y_{a_1},\epsilon_2 y_{b_1}\rangle=-2$ forces $\epsilon_1\epsilon_2=+1$, so choosing the signs of $y_{a_3},y_{b_3}$ with $y_{a_3}+y_{b_3}=+u$ forces $6\langle y_{a_3},y_{b_3}\rangle=-2$ and all $(1,3)$ cross inner products equal $+4$. Then $y_{a_2}+y_{b_2}+y_{a_3}+y_{b_3}=(-u)+u=0$ automatically forces all $(2,3)$ cross terms to $-4$. Thus the exact $6\times 6$ scaled Gram matrix $6\langle y_r,y_s\rangle$ (certified PSD of rank~$4$ in~\texttt{C19}) has $(6\langle y_{a_1},y_{a_2}\rangle,6\langle y_{a_1},y_{a_3}\rangle,6\langle y_{a_2},y_{a_3}\rangle)=(-4,+4,-4)$. The $3$-way lift $w':=y_{a_1}+y_{a_2}+y_{a_3}\in L^*$ reduces modulo $2L^*$ to $a_1+a_2+a_3$ (weight~$112$) and has exact squared norm
+\[
+(w')^2 \;=\; \frac{30 + 2(-4 + 4 - 4)}{6} \;=\; \frac{11}{3}.
+\]
+Setting $t_i:=\langle w',v_i\rangle\in\Z$ ($1\le i\le 276$), the Leech second- and fourth-moment identities~\cite[Eqs.~(4.7)--(4.8)]{dly2026} give $\sum_{i=1}^{276}t_i^2=60(w')^2=220$ and $\sum_{i=1}^{276}t_i^4=36(w')^4=484$. On the other hand, every integer $t\in\Z$ satisfies $t^4-4t^2\ge 0$ when $t$ is even and $t^4-4t^2\ge -3$ when $t$ is odd (Lean Theorem~21). Summing over all $276$ axes yields
+\[
+-3\,\wt(a_1+a_2+a_3) \;\le\; \sum_{i=1}^{276}(t_i^4-4t_i^2) \;=\; 484 - 4\cdot 220 \;=\; -396
+\;\Longrightarrow\; \wt(a_1+a_2+a_3)\;\ge\; 132 \;>\; 112
+\]
+(Lean Theorem~22; Certificate~\texttt{C19}), a contradiction. Thus $d_4(C)\ge 204$, and by~\cite[Lemma~4.5]{dly2026} every $19$-dimensional section of the $276$ Leech axes contains at most $276-d_4(C)=72$ lines.
+
+\textbf{Part (b): Explicit $72$-axis $19$-dimensional section.} Because $M_{23}=\mathrm{Aut}(G_{23})$ acts transitively on weight-$8$ octads of $G_{23}$ and its stabilizer $A_8$ acts $2$-transitively on the $8$ points of an octad, all choices of $(O_1,\{a,b\})$ are equivalent. Fixing the punctured Golay octad $O_1=\{0,11,12,13,15,16,17,21\}$ and points $a=0,b=11$, Certificate~\texttt{C20} exhaustively verifies that there are \emph{precisely} $10$ octads $O_2\in G_{23}$ with $O_1\cap O_2=\{a,b\}$ (first representative $O_2=\{0,1,4,5,6,11,18,22\}$), that \emph{all} $10$ evaluate in $\{0,\pm 1\}$ over all $276$ axes, and that \emph{every} such quadruple $(y_a,y_{O_1},y_b,y_{O_2})$ spans a $4$-dimensional subcode of exact support $204$ (hence $d_4(C)=204$), weight spectrum $[100^9,112^3,132^3]$, and $15$-hyperplane support spectrum $[186^9,192^3,202^3]$ (Lean Theorem~24). Since all four normals have evaluations in $\{0,\pm 1\}$, their real common kernel $V_{19}$ contains exactly $72$ heptad axes whose $72\times 72$ Gram matrix $5I+S_{72}$ is certified PSD of exact rank~$19$ by pure-\texttt{Fraction} $LDL^T$ factorization (\texttt{C20}; also confirmed by the Gram trace bound $25\cdot 72/(72+24)=18.75>18$, Lean Theorem~23). Appending a third octad $O_3$ yields $56$ axes of exact rank~$18$ (support $220$, Certificate~\texttt{C20}; Figure~\ref{fig:leech-d4}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_leech_d4_and_nested_chain.png}
+\caption{Unconditional resolution of $d_4(C)=204$ and optimal five-level nested Leech section chain (Theorem~\ref{thm:leech-d4}, Certificates~\texttt{C17}--\texttt{C20}). (a)~Exhaustive $\mathrm{PG}(3,2)$ reduction from $30{,}827$ subsets ($K\ge 5$) to $17{,}243$ plane-valid patterns, $420$ isomorphic support-$203$ survivors, and $0$ after the fourth-moment inequality $W\ge 132>112$. (b)~Optimal nested chain $276\to 176\to 126\to 90\to 72$ attaining $N(d)$ across $d\in\{19,\dots,23\}$, followed by the single-line break $56<57=N(18)$ in $\R^{18}$.}
+\label{fig:leech-d4}
+\end{figure}
+
 \section{Formal Verification and Exact Cryptographic Certificates}
 
-All core algebraic theorems of this paper are formally verified in constructive Lean~4.35.0 (\nolinkurl{lean/EquiangularFixedAngleSharp.lean}, 18 theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero custom axioms, zero warnings, zero external dependencies) and complemented by an AST-audited zero-float Python verification suite (\nolinkurl{verification/verify_paper106.py}) producing 16 SHA-256 certificates (\texttt{C01}--\texttt{C16}) and 56 adversarial \texttt{pytest} checks (Table~\ref{tab:certs}). The canonical \nolinkurl{certificates/MANIFEST.json} SHA-256 digest is
+All core algebraic theorems of this paper are formally verified in constructive Lean~4.36.0 (\nolinkurl{lean/EquiangularFixedAngleSharp.lean}, 24 theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero custom axioms, zero warnings, zero external dependencies) and complemented by an AST-audited zero-float Python verification suite (\nolinkurl{verification/verify_paper106.py}) producing 20 SHA-256 certificates (\texttt{C01}--\texttt{C20}) and 64 adversarial \texttt{pytest} checks (Table~\ref{tab:certs}). The canonical \nolinkurl{certificates/MANIFEST.json} SHA-256 digest is
 \begin{center}
-\texttt{\small 93038294e7f4888f57b2b86fe3fbb23c9863f1d4b3233609b3a167c434668763}.
+\texttt{\small ae0fa91523864583d8626c7db9d4bd413a60db282f3a456b96d16f98f1f13c86}.
 \end{center}
 
 \begin{table}[t]
 \centering
-\caption{Summary of the 16 AST-audited zero-float cryptographic certificates (\texttt{C01}--\texttt{C16}) and Lean~4.35.0 formalization coverage.}
+\caption{Summary of the 20 AST-audited zero-float cryptographic certificates (\texttt{C01}--\texttt{C20}) and Lean~4.36.0 formalization coverage.}
 \label{tab:certs}
 \footnotesize
 \begin{tabular}{@{}lll@{}}
@@ -321,22 +369,29 @@ Certificates & Verification Scope & Lean~4 \\
 \texttt{C12} & Exact rational $LDL^T$ PSD/rank of 6 explicit bordered Gram matrices & Thm.~12 \\
 \texttt{C13} & Exact $\Q(\sqrt{p})$ $LDL^T$ ($n\le 30$) \& exact Schur/trace checks ($p=5,13,17$) & Thms.~16--17 \\
 \texttt{C14}--\texttt{C16} & Infinite $s\in\{2,3\}$ windows, Pell jumps, $s\ge 4$ barrier, zero-gap contacts & Thm.~18 \\
+\texttt{C17}--\texttt{C20} & Leech 3D planes, $\mathrm{PG}(3,2)$ CSP, 4th-moment kill, 19D $72$- \& 18D $56$-line sections & Thms.~19--24 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section*{Reproducibility and Governance}
-All Lean~4 proofs, zero-float verification scripts, cryptographic certificates, figure scripts, and the manuscript source are publicly released under dual licensing (MIT for code/Lean/certificates; CC-BY-4.0 for manuscript and figures) at \nolinkurl{https://github.com/lluiseriksson/equiangular-lines-sharp-fixed-angle-families} (\texttt{v1.0.0}). Full replay requires only Lean~4.35.0 (\texttt{cd lean \&\& lake build}) and Python~3.10+ (\texttt{python verification/verify\_paper106.py \&\& pytest -q}).
+All Lean~4 proofs, zero-float verification scripts, cryptographic certificates, figure scripts, and the manuscript source are publicly released under dual licensing (MIT for code/Lean/certificates; CC-BY-4.0 for manuscript and figures) at \nolinkurl{https://github.com/lluiseriksson/equiangular-lines-sharp-fixed-angle-families} (\texttt{v2.0.0}). Full replay requires only Lean~4.36.0 (\texttt{cd lean \&\& lake build}) and Python~3.10+ (\texttt{python verification/verify\_paper106.py \&\& pytest -q}).
 
 \begin{thebibliography}{9}
 \bibitem{bukh2020}
 B.~Bukh and C.~Cox, \emph{Nearly orthogonal vectors and small antipodal spherical codes}, Israel J.\ Math.\ \textbf{238} (2020), 359--388, \nolinkurl{https://doi.org/10.1007/s11856-020-2027-7}.
+
+\bibitem{cs1999}
+J.~H.~Conway and N.~J.~A.~Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Springer, New York, 1999.
 
 \bibitem{dly2026}
 V.~Djaljapayan, Z.-Q.~Liao, and W.-H.~Yu, \emph{Real equiangular lines in dimensions 18--20 and sharp fixed-angle bounds}, preprint (2026), \nolinkurl{https://arxiv.org/abs/2611.34855}.
 
 \bibitem{greaves2016}
 G.~R.~W.~Greaves, J.~H.~Koolen, A.~Munemasa, and F.~Sz\H{o}ll\H{o}si, \emph{Equiangular lines in Euclidean spaces}, J.\ Combin.\ Theory Ser.\ A \textbf{138} (2016), 208--235.
+
+\bibitem{hppt1993}
+W.~H.~Haemers, C.~Parker, V.~Pless, and V.~D.~Tonchev, \emph{A design and a code invariant under the simple group $\mathrm{Co}_3$}, J.\ Combin.\ Theory Ser.\ A \textbf{62} (1993), no.~2, 225--233.
 
 \bibitem{jiang2021}
 Z.~Jiang, J.~Tidor, Y.~Yao, S.~Zhang, and Y.~Zhao, \emph{Equiangular lines with a fixed angle}, Ann.\ of Math.\ (2) \textbf{194} (2021), 729--743.
@@ -346,6 +401,9 @@ P.~W.~H.~Lemmens and J.~J.~Seidel, \emph{Equiangular lines}, J.\ Algebra \textbf
 
 \bibitem{vanlint1966}
 J.~H.~van~Lint and J.~J.~Seidel, \emph{Equilateral point sets in elliptic geometry}, Proc.\ Koninkl.\ Nederl.\ Akad.\ Wetensch.\ Ser.\ A \textbf{69} (1966), 335--348.
+
+\bibitem{wei1991}
+V.~K.~Wei, \emph{Generalized Hamming weights for linear codes}, IEEE Trans.\ Inform.\ Theory \textbf{37} (1991), no.~5, 1412--1418.
 \end{thebibliography}
 
 \end{document}

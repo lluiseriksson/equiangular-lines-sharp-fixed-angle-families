@@ -1,5 +1,5 @@
 {
-  "certificate_count": 16,
+  "certificate_count": 20,
   "certificates": {
     "C01": {
       "file": "C01.json",
@@ -80,7 +80,27 @@
       "file": "C16.json",
       "sha256": "ff7060ad38662c3f35995e02c098f11fd018e8d7ed31e6582312d87adeb15409",
       "title": "Exact adjacent-dimension contact between rational k=a^2-3 upper bound and k=a^2-2 lower bound"
+    },
+    "C17": {
+      "file": "C17.json",
+      "sha256": "9a15b0ab8b77f43d450ef0f940b9849da7f5990a5d6e7a5e76dcd59645ff401e",
+      "title": "Exact 3D plane classification for the Co_3-invariant Leech [276, 23, 100] code (k(H) <= 5)"
+    },
+    "C18": {
+      "file": "C18.json",
+      "sha256": "3f24b738e874d1b6633e97c37bad190fe9a18328b5a2a6f32421fe5c2d0b9657",
+      "title": "Exhaustive 32,767-subset PG(3,2) CSP (full Leech weight domain) isolating the unique K=6 support-203 survivor"
+    },
+    "C19": {
+      "file": "C19.json",
+      "sha256": "ce28efbb83749f191e393286bf2db9d475bea7533121c4ee136cfe33e9694ba6",
+      "title": "Exact fourth-moment elimination of support 203 (W >= 132 > 112), proving d_4(C) >= 204 unconditionally"
+    },
+    "C20": {
+      "file": "C20.json",
+      "sha256": "49d15721e6801fc34375317405ae9b8d26536069de46397742ef516f028a56d3",
+      "title": "Explicit optimal 19D Leech section (72=N(19), rank 19), 5-level nested chain, and 18D 56-axis probe"
     }
   },
-  "paper": "Paper 106: Complete Classification of Positive-Slope Relative-Bound Equiangular Line Families, Exact Fixed-Angle Thresholds, and Consecutive-Dimension Extensions"
+  "paper": "Paper 106 (v2): Complete Classification of Positive-Slope Relative-Bound Equiangular Line Families, Exact Fixed-Angle Thresholds, Consecutive-Dimension Extensions, and Unconditional Leech d_4(C) = 204"
 }

@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Complete Classification of Positive-Slope Relative-Bound Equiangular Line Families, Exact Fixed-Angle Thresholds, and Consecutive-Dimension Extensions"
+title: "Complete Classification of Positive-Slope Relative-Bound Equiangular Line Families, Exact Fixed-Angle Thresholds, Consecutive-Dimension Extensions, and Unconditional Leech d_4(C) = 204"
 authors:
   - family-names: Eriksson
     given-names: Lluis
-version: 1.0.0
-date-released: 2026-11-26
+version: 2.0.0
+date-released: 2026-11-27
 license: MIT
 repository-code: "https://github.com/lluiseriksson/equiangular-lines-sharp-fixed-angle-families"

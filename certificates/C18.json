@@ -1,0 +1,45 @@
+{
+  "all_survivors_3pair_and_wt112_verified": true,
+  "certificate_id": "C18",
+  "full_non100_weight_domain": [
+    112,
+    128,
+    132,
+    144,
+    148,
+    164,
+    176,
+    276
+  ],
+  "max_K_possible": 9,
+  "plane_valid_subsets_K_ge_5": 17243,
+  "status": "VERIFIED",
+  "survivors_with_sum_le_1624": 420,
+  "title": "Exhaustive 32,767-subset PG(3,2) CSP (full Leech weight domain) isolating the unique K=6 support-203 survivor",
+  "total_subsets_checked": 32767,
+  "unique_survivor_signature": {
+    "K": 6,
+    "fano_lines": 0,
+    "non_100_weights": [
+      112,
+      112,
+      112,
+      112,
+      112,
+      112,
+      112,
+      112,
+      128
+    ],
+    "support": 203,
+    "weight_sum": 1624,
+    "zero_sum_quads": 3
+  },
+  "valid_subsets_by_K_ge_5": {
+    "5": 3003,
+    "6": 4900,
+    "7": 5580,
+    "8": 3375,
+    "9": 385
+  }
+}

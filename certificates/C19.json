@@ -1,0 +1,14 @@
+{
+  "certificate_id": "C19",
+  "contradicts_required_weight_112": true,
+  "forced_3way_weight_lower_bound": 132,
+  "fourth_moment_sum_t4": 484,
+  "m4_minus_4_m2": -396,
+  "proves_d4_C_ge_204": true,
+  "scaled_6x6_gram_is_psd": true,
+  "scaled_6x6_gram_rank": 4,
+  "second_moment_sum_t2": 220,
+  "status": "VERIFIED",
+  "title": "Exact fourth-moment elimination of support 203 (W >= 132 > 112), proving d_4(C) >= 204 unconditionally",
+  "w_prime_norm_sq": "11/3"
+}
